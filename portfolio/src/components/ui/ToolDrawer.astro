@@ -1,0 +1,349 @@
+---
+interface Props {
+  projectFilter?: string;
+  projectFilterLabel?: string;
+}
+
+const {
+  projectFilter = 'All',
+  projectFilterLabel = 'View All Projects',
+} = Astro.props;
+
+const projectsHref =
+  projectFilter && projectFilter !== 'All'
+    ? `/projects?category=${encodeURIComponent(projectFilter)}`
+    : '/projects';
+---
+
+<div
+  id="tool-detail-drawer"
+  class="fixed inset-0 z-50 hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="drawer-tool-title"
+>
+  <!-- Backdrop -->
+  <div
+    id="tool-drawer-backdrop"
+    class="fixed inset-0 bg-black/70 backdrop-blur-sm opacity-0 transition-opacity duration-300"
+  ></div>
+
+  <!-- Right Slide-Over Panel -->
+  <aside
+    id="tool-drawer-panel"
+    class="fixed inset-y-0 right-0 flex w-full max-w-lg flex-col border-l border-border-strong bg-surface shadow-2xl translate-x-full transition-transform duration-300 ease-out"
+  >
+    <!-- Header -->
+    <div class="flex items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-6 sm:py-5">
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div
+          id="drawer-tool-icon"
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent/40 bg-accent-soft text-accent shadow-[0_0_20px_-4px_var(--color-accent-glow)]"
+        ></div>
+        <div class="min-w-0">
+          <h2 id="drawer-tool-title" class="truncate text-lg sm:text-xl font-bold text-text"></h2>
+          <p id="drawer-tool-role" class="truncate font-mono text-xs text-accent"></p>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="tool-drawer-close"
+        class="rounded-lg border border-border-strong bg-bg px-2.5 py-1.5 font-mono text-xs text-text-muted transition-all duration-200 hover:border-accent hover:text-accent hover:bg-surface-elevated active:scale-95 cursor-pointer"
+        aria-label="Close tool details"
+      >
+        Esc &times;
+      </button>
+    </div>
+
+    <!-- Drawer Tabs -->
+    <div class="flex items-center gap-1.5 overflow-x-auto border-b border-border px-5 py-2.5 sm:px-6" role="tablist" aria-label="Tool detail sections">
+      <button
+        type="button"
+        role="tab"
+        data-drawer-tab="overview"
+        aria-selected="true"
+        class="rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 bg-accent-soft text-accent border border-accent cursor-pointer whitespace-nowrap"
+      >
+        Overview
+      </button>
+      <button
+        type="button"
+        role="tab"
+        data-drawer-tab="experience"
+        aria-selected="false"
+        class="rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 text-text-muted border border-transparent hover:text-text hover:bg-bg cursor-pointer whitespace-nowrap"
+      >
+        My Experience
+      </button>
+      <button
+        type="button"
+        role="tab"
+        data-drawer-tab="projects"
+        aria-selected="false"
+        class="rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 text-text-muted border border-transparent hover:text-text hover:bg-bg cursor-pointer whitespace-nowrap"
+      >
+        Projects
+      </button>
+      <button
+        type="button"
+        role="tab"
+        data-drawer-tab="concepts"
+        aria-selected="false"
+        class="rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 text-text-muted border border-transparent hover:text-text hover:bg-bg cursor-pointer whitespace-nowrap"
+      >
+        Key Concepts
+      </button>
+    </div>
+
+    <!-- Scrollable Body -->
+    <div class="flex-1 overflow-y-auto px-5 py-5 sm:px-6 space-y-6">
+      <!-- Overview Section -->
+      <section data-drawer-section="overview">
+        <h3 id="drawer-overview-heading" class="text-sm font-semibold text-text">
+          Overview
+        </h3>
+        <p id="drawer-tool-overview" class="mt-2 text-sm leading-relaxed text-text-muted"></p>
+      </section>
+
+      <!-- Practical Experience Section -->
+      <section data-drawer-section="experience">
+        <h3 id="drawer-experience-heading" class="text-sm font-semibold text-text">
+          What I&apos;ve done
+        </h3>
+        <ul id="drawer-tool-experience" class="mt-3 space-y-2.5"></ul>
+      </section>
+
+      <!-- Key Concepts Section -->
+      <section data-drawer-section="concepts">
+        <h3 class="text-sm font-semibold text-text">
+          Key Concepts I Use
+        </h3>
+        <div id="drawer-tool-concepts" class="mt-3 flex flex-wrap gap-2"></div>
+      </section>
+
+      <!-- Related Projects Section -->
+      <section data-drawer-section="projects">
+        <h3 class="text-sm font-semibold text-text">
+          Related Projects
+        </h3>
+        <div id="drawer-tool-projects" class="mt-3 space-y-3"></div>
+      </section>
+    </div>
+
+    <!-- Footer CTA -->
+    <div class="border-t border-border bg-bg/60 px-5 py-4 sm:px-6">
+      <a
+        href={projectsHref}
+        class="btn-dynamic group flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition-all duration-200 hover:bg-accent-hover hover:-translate-y-0.5 hover:shadow-[0_6px_24px_-4px_var(--color-accent-glow)]"
+      >
+        <span>{projectFilterLabel}</span>
+        <span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+      </a>
+    </div>
+  </aside>
+</div>
+
+<script is:inline>
+  (function () {
+    const drawer = document.getElementById('tool-detail-drawer');
+    const backdrop = document.getElementById('tool-drawer-backdrop');
+    const panel = document.getElementById('tool-drawer-panel');
+    const closeBtn = document.getElementById('tool-drawer-close');
+    const toolsDataEl = document.getElementById('category-tools-data');
+    const projectsDataEl = document.getElementById('category-projects-data');
+
+    if (!drawer || !backdrop || !panel || !toolsDataEl || !projectsDataEl) return;
+
+    const tools = JSON.parse(toolsDataEl.textContent || '[]');
+    const projects = JSON.parse(projectsDataEl.textContent || '[]');
+    const toolMap = new Map(tools.map((t) => [t.id, t]));
+
+    const iconEl = document.getElementById('drawer-tool-icon');
+    const titleEl = document.getElementById('drawer-tool-title');
+    const roleEl = document.getElementById('drawer-tool-role');
+    const overviewHeadingEl = document.getElementById('drawer-overview-heading');
+    const overviewEl = document.getElementById('drawer-tool-overview');
+    const experienceHeadingEl = document.getElementById('drawer-experience-heading');
+    const experienceEl = document.getElementById('drawer-tool-experience');
+    const conceptsEl = document.getElementById('drawer-tool-concepts');
+    const projectsEl = document.getElementById('drawer-tool-projects');
+    const tabButtons = drawer.querySelectorAll('[data-drawer-tab]');
+    const sections = drawer.querySelectorAll('[data-drawer-section]');
+    const triggers = document.querySelectorAll('[data-tool-trigger]');
+
+    let activeTrigger = null;
+
+    const setActiveTab = (tabName) => {
+      tabButtons.forEach((btn) => {
+        const isSelected = btn.getAttribute('data-drawer-tab') === tabName;
+        btn.setAttribute('aria-selected', String(isSelected));
+        btn.className = isSelected
+          ? 'rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 bg-accent-soft text-accent border border-accent cursor-pointer whitespace-nowrap'
+          : 'rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 text-text-muted border border-transparent hover:text-text hover:bg-bg cursor-pointer whitespace-nowrap';
+      });
+
+      sections.forEach((sec) => {
+        const key = sec.getAttribute('data-drawer-section');
+        const visible = tabName === 'overview' || key === tabName;
+        sec.classList.toggle('hidden', !visible);
+      });
+    };
+
+    const escapeHtml = (str) =>
+      String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const openDrawer = (toolId, triggerEl, updateUrl = true) => {
+      const tool = toolMap.get(toolId);
+      if (!tool) return;
+
+      if (activeTrigger) {
+        activeTrigger.classList.remove('!border-accent', 'ring-1', 'ring-accent', 'bg-surface-elevated');
+      }
+      if (triggerEl) {
+        activeTrigger = triggerEl;
+        activeTrigger.classList.add('!border-accent', 'ring-1', 'ring-accent', 'bg-surface-elevated');
+      }
+
+      if (iconEl && triggerEl) {
+        const sourceSvg = triggerEl.querySelector('[data-tool-card-icon]');
+        iconEl.innerHTML = sourceSvg ? sourceSvg.innerHTML : '';
+      }
+      if (titleEl) titleEl.textContent = tool.fullName;
+      if (roleEl) roleEl.textContent = tool.serviceRole;
+      if (overviewHeadingEl) overviewHeadingEl.textContent = `What is ${tool.fullName}?`;
+      if (overviewEl) overviewEl.textContent = tool.overview;
+      if (experienceHeadingEl) experienceHeadingEl.textContent = `What I've done with ${tool.name}`;
+
+      if (experienceEl) {
+        experienceEl.innerHTML = tool.whatIveDone
+          .map(
+            (item) => `
+              <li class="flex items-start gap-2.5 text-sm text-text-muted">
+                <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent text-[11px] font-bold">&#10003;</span>
+                <span class="leading-relaxed">${escapeHtml(item)}</span>
+              </li>
+            `
+          )
+          .join('');
+      }
+
+      if (conceptsEl) {
+        conceptsEl.innerHTML = tool.keyConcepts
+          .map(
+            (concept) => `
+              <span class="rounded-lg border border-border-strong bg-bg px-2.5 py-1 font-mono text-xs text-text transition-colors hover:border-accent hover:text-accent">
+                ${escapeHtml(concept)}
+              </span>
+            `
+          )
+          .join('');
+      }
+
+      if (projectsEl) {
+        const keys = (tool.matchKeys || []).map((k) => k.toLowerCase());
+        const matched = projects.filter((proj) => {
+          const haystack = [...(proj.tags || []), ...(proj.tools || [])].map((v) => v.toLowerCase());
+          return keys.some((k) => haystack.includes(k));
+        });
+
+        if (!matched.length) {
+          projectsEl.innerHTML =
+            '<p class="rounded-xl border border-dashed border-border-strong bg-bg/60 p-4 text-xs text-text-muted">Used across production lab modules. Browse all case studies below.</p>';
+        } else {
+          projectsEl.innerHTML = matched
+            .map(
+              (proj) => `
+                <a
+                  href="/projects/${encodeURIComponent(proj.slug)}"
+                  class="group flex items-center justify-between gap-3 rounded-xl border border-border-strong bg-bg p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-surface-elevated hover:shadow-card"
+                >
+                  <div class="min-w-0">
+                    <div class="truncate text-sm font-semibold text-text transition-colors group-hover:text-accent">
+                      ${escapeHtml(proj.title)}
+                    </div>
+                    <div class="mt-1 truncate font-mono text-xs text-accent">
+                      ${escapeHtml((proj.tags || []).slice(0, 4).join(' · '))}
+                    </div>
+                  </div>
+                  <span class="shrink-0 font-mono text-xs text-text-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent">&rarr;</span>
+                </a>
+              `
+            )
+            .join('');
+        }
+      }
+
+      setActiveTab('overview');
+
+      drawer.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-x-full');
+      });
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('tool', toolId);
+        window.history.replaceState({}, '', url.toString());
+      }
+    };
+
+    const closeDrawer = () => {
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-x-full');
+
+      if (activeTrigger) {
+        activeTrigger.classList.remove('!border-accent', 'ring-1', 'ring-accent', 'bg-surface-elevated');
+        activeTrigger = null;
+      }
+
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('tool')) {
+        url.searchParams.delete('tool');
+        window.history.replaceState({}, '', url.toString());
+      }
+
+      setTimeout(() => {
+        drawer.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 280);
+    };
+
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-tool-trigger');
+        if (id) openDrawer(id, btn, true);
+      });
+    });
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.getAttribute('data-drawer-tab') || 'overview';
+        setActiveTab(tab);
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
+        closeDrawer();
+      }
+    });
+
+    // Support direct deep links like /skills/cloud-platforms/?tool=ec2
+    const initialTool = new URLSearchParams(window.location.search).get('tool');
+    if (initialTool && toolMap.has(initialTool)) {
+      const matchingTrigger = document.querySelector(`[data-tool-trigger="${CSS.escape(initialTool)}"]`);
+      openDrawer(initialTool, matchingTrigger, false);
+    }
+  })();
+</script>

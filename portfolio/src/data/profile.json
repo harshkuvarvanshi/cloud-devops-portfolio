@@ -1,0 +1,83 @@
+{
+  "brandName": "Harsh Kuvarvanshi",
+  "initials": "HK",
+  "siteTitle": "Cloud & DevOps Engineer Portfolio | Harsh Kuvarvanshi",
+  "siteDescription": "Cloud & DevOps engineer designing secure, automated cloud platforms with AWS, Terraform, Kubernetes, and DevSecOps pipelines.",
+  "eyebrow": "AWS · Terraform · Kubernetes · CI/CD",
+  "headlineTop": "Cloud & DevOps Engineer",
+  "headlineAccent": "I ship infrastructure that stays up.",
+  "subheadline": "I design secure, automated cloud platforms: Terraform modules, Kubernetes clusters and pipelines that deploy safely many times a day.",
+  "bio": [
+    "I'm Harsh Kuvarvanshi, a Software Engineer I at Zimetrics Technologies, passionate about Cloud Computing, DevOps, and building reliable technology solutions.",
+    "With a foundation in Computer Science Engineering, I enjoy working at the intersection of cloud infrastructure, automation, and software development. My technical interests include designing and managing AWS infrastructure, implementing Infrastructure as Code (IaC) using Terraform, and building CI/CD pipelines to streamline application deployment.",
+    "I have hands-on experience with technologies such as AWS, Terraform, Docker, Jenkins, GitHub Actions, Python, and Linux. I continuously explore modern tools and practices to improve automation, deployment workflows, infrastructure reliability, and scalability.",
+    "I believe in learning by building, solving practical problems, and turning complex technical challenges into simple, efficient solutions.",
+    "My focus is to grow, innovate, and build scalable cloud solutions that make a real impact."
+  ],
+  "stats": [
+    {
+      "value": "5+",
+      "label": "Projects shipped"
+    },
+    {
+      "value": "20+",
+      "label": "Tools used"
+    },
+    {
+      "value": "3+",
+      "label": "Certifications"
+    }
+  ],
+  "metaCards": [
+    {
+      "label": "Role",
+      "value": "Software Engineer I"
+    },
+    {
+      "label": "Company",
+      "value": "Zimetrics Technologies"
+    },
+    {
+      "label": "Experience",
+      "value": "3+ years"
+    },
+    {
+      "label": "Focus",
+      "value": "AWS, IaC, CI/CD"
+    }
+  ],
+  "pipelineFile": "deploy-portfolio.yml",
+  "pipelineSteps": [
+    {
+      "name": "Commit pushed",
+      "status": "passed",
+      "duration": "1.2s"
+    },
+    {
+      "name": "Build image",
+      "status": "passed",
+      "duration": "14.8s"
+    },
+    {
+      "name": "Scan with SonarQube and Trivy",
+      "status": "passed",
+      "duration": "9.4s"
+    },
+    {
+      "name": "Deploy to EKS",
+      "status": "passed",
+      "duration": "11.0s"
+    }
+  ],
+  "resumePath": "/resume.pdf",
+  "contact": {
+    "availabilityBadge": "Available for opportunities",
+    "availabilityText": "Looking for Cloud, Platform, or DevSecOps roles focused on AWS, Terraform, Kubernetes, and automated delivery.",
+    "email": "harshkuvarvanshi@gmail.com",
+    "githubUrl": "https://github.com/harshkuvarvanshi?tab=repositories",
+    "githubHandle": "github.com/harshkuvarvanshi",
+    "linkedinUrl": "https://www.linkedin.com/in/harsh-k-8b491b24b",
+    "linkedinHandle": "linkedin.com/in/harsh-k-8b491b24b"
+  },
+  "footerTagline": "Built with Astro & deployed via Terraform + GitHub Actions"
+}

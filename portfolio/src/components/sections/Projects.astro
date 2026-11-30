@@ -1,0 +1,100 @@
+---
+import { projects, getProjectFilterCategories } from '../../data/content';
+import Chip from '../ui/Chip.astro';
+import Pagination from '../ui/Pagination.astro';
+
+interface Props {
+  showHeading?: boolean;
+  pageSize?: number;
+}
+
+const { showHeading = true, pageSize = 4 } = Astro.props;
+
+const filters = getProjectFilterCategories();
+---
+
+<section id="projects" class="scroll-mt-20 border-t border-border py-14 sm:py-18 lg:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    {
+      showHeading && (
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-text">
+              Projects
+            </h2>
+            <p class="mt-1.5 text-sm sm:text-base text-text-muted">
+              Select a project to see its architecture.
+            </p>
+          </div>
+          <a
+            href="/projects"
+            class="group inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-xs sm:text-sm text-accent transition-all duration-200 hover:bg-accent-soft hover:-translate-y-0.5"
+          >
+            <span>View all projects</span>
+            <span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+          </a>
+        </div>
+      )
+    }
+
+    <!-- Filter Chips -->
+    <div
+      class="mt-6 flex flex-wrap items-center gap-2.5"
+      role="group"
+      aria-label="Filter projects by category"
+    >
+      {
+        filters.map((filter, idx) => (
+          <Chip active={idx === 0} dataFilter={filter}>
+            {filter}
+          </Chip>
+        ))
+      }
+    </div>
+
+    <!-- Project Grid -->
+    <div
+      id="projects-grid"
+      class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-2"
+    >
+      {
+        projects.map((project, idx) => (
+          <a
+            href={`/projects/${project.slug}`}
+            data-project-card
+            data-categories={JSON.stringify(project.category)}
+            class={`group flex flex-col justify-between rounded-2xl border border-border-strong bg-surface p-6 transition-all duration-200 hover:border-accent hover:bg-surface-elevated hover:-translate-y-1 hover:shadow-[0_0_32px_-6px_var(--color-accent-glow)] ${idx >= pageSize ? 'hidden' : ''}`}
+          >
+            <div>
+              <h3 class="text-lg sm:text-xl font-semibold tracking-tight text-text group-hover:text-accent transition-colors">
+                {project.title}
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-text-muted">
+                {project.summary}
+              </p>
+            </div>
+
+            <div class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              {project.tags.map((tag) => (
+                <span class="font-mono text-xs font-medium text-accent">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    <Pagination
+      id="projects-pagination"
+      pageSize={pageSize}
+      totalItems={projects.length}
+      itemLabel="projects"
+    />
+  </div>
+</section>
+
+<script>
+  import '../../scripts/filter';
+</script>

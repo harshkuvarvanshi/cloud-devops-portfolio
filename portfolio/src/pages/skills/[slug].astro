@@ -1,0 +1,308 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SkillIcon from '../../components/ui/SkillIcon.astro';
+import ToolDrawer from '../../components/ui/ToolDrawer.astro';
+import Pagination from '../../components/ui/Pagination.astro';
+import { profile, skillCategories, projects, type SkillCategory } from '../../data/content';
+
+export async function getStaticPaths() {
+  return skillCategories.map((category) => ({
+    params: { slug: category.id },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: SkillCategory;
+}
+
+const { category } = Astro.props;
+
+const groupsPageSize = 5;
+const toolsPerGroupPageSize = 8;
+
+const allTools = category.groups.flatMap((group) => group.tools);
+const projectIndex = projects.map((p) => ({
+  slug: p.slug,
+  title: p.title,
+  summary: p.summary,
+  tags: p.tags,
+  tools: p.tools,
+}));
+
+const otherCategories = skillCategories.filter((c) => c.id !== category.id);
+---
+
+<BaseLayout
+  title={`${category.title} | Skills & Tools | ${profile.brandName}`}
+  description={category.description}
+>
+  <section class="py-10 sm:py-14">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <nav class="flex flex-wrap items-center gap-2 font-mono text-xs text-text-muted" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-accent transition-colors">Home</a>
+        <span>/</span>
+        <a href="/skills" class="hover:text-accent transition-colors">Skills &amp; Tools</a>
+        <span>/</span>
+        <span class="text-text">{category.shortTitle}</span>
+      </nav>
+
+      <!-- Category Hero Header -->
+      <div class="mt-6 rounded-2xl border border-border-strong bg-surface p-6 sm:p-8 shadow-glow">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+          <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-accent/40 bg-accent-soft text-accent">
+            <SkillIcon name={category.icon} class="h-7 w-7" />
+          </div>
+          <div>
+            <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-text">
+              {category.headline}
+            </h1>
+            <p class="mt-2.5 max-w-3xl text-sm sm:text-base leading-relaxed text-text-muted">
+              {category.description}
+            </p>
+          </div>
+        </div>
+
+        <!-- Category Stats -->
+        <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          {
+            category.stats.map((stat) => (
+              <div class="rounded-xl border border-border bg-bg/70 px-4 py-3 transition-all duration-200 hover:border-accent/60 hover:-translate-y-0.5">
+                <div class="text-lg sm:text-xl font-extrabold tracking-tight text-accent">
+                  {stat.value}
+                </div>
+                <div class="mt-0.5 text-xs text-text-muted">{stat.label}</div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Group Filter Tabs -->
+      <div
+        class="mt-8 flex flex-wrap items-center gap-2"
+        role="group"
+        aria-label="Filter services by group"
+      >
+        <button
+          type="button"
+          data-group-filter="all"
+          aria-pressed="true"
+          class="btn-dynamic rounded-full border border-accent bg-accent-soft px-4 py-1.5 text-xs sm:text-sm font-medium text-accent transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+        >
+          All Services
+        </button>
+        {
+          category.groups.map((group) => (
+            <button
+              type="button"
+              data-group-filter={group.id}
+              aria-pressed="false"
+              class="btn-dynamic rounded-full border border-border-strong bg-surface px-4 py-1.5 text-xs sm:text-sm font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated cursor-pointer"
+            >
+              {group.filterLabel}
+            </button>
+          ))
+        }
+      </div>
+
+      <!-- Service / Tool Groups -->
+      <div id="service-groups-list" class="mt-8 space-y-6">
+        {
+          category.groups.map((group, groupIdx) => (
+            <section
+              data-service-group={group.id}
+              class={`rounded-2xl border border-border-strong bg-surface p-5 sm:p-6 transition-all duration-200 ${groupIdx >= groupsPageSize ? 'hidden' : ''}`}
+            >
+              <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-4">
+                <div>
+                  <h2 class="text-base sm:text-lg font-bold text-text">
+                    {group.title}
+                  </h2>
+                  <p class="mt-1 text-xs sm:text-sm text-text-muted">
+                    {group.subtitle}
+                  </p>
+                </div>
+                <span class="font-mono text-xs text-text-subtle">
+                  Click any card to inspect
+                </span>
+              </div>
+
+              <div
+                data-paginate-container
+                data-pagination-target={`group-tools-pagination-${group.id}`}
+                data-paginate-item="[data-tool-trigger]"
+                class="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
+              >
+                {
+                  group.tools.map((tool, toolIdx) => (
+                    <button
+                      type="button"
+                      data-tool-trigger={tool.id}
+                      class={`hero-spotlight group flex items-center gap-3.5 rounded-xl border border-border-strong bg-bg/80 p-4 text-left transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:bg-surface-elevated hover:shadow-[0_0_24px_-6px_var(--color-accent-glow)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer ${toolIdx >= toolsPerGroupPageSize ? 'hidden' : ''}`}
+                    >
+                      <span
+                        data-tool-card-icon
+                        class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong bg-surface text-accent transition-all duration-200 group-hover:scale-110 group-hover:border-accent group-hover:bg-accent-soft"
+                      >
+                        <SkillIcon name={tool.icon} class="h-5 w-5" />
+                      </span>
+                      <div class="relative z-10 min-w-0 flex-1">
+                        <div class="truncate text-sm font-semibold text-text transition-colors group-hover:text-accent">
+                          {tool.name}
+                        </div>
+                        <div class="truncate text-xs text-text-muted">
+                          {tool.shortDesc}
+                        </div>
+                      </div>
+                      <span class="relative z-10 shrink-0 font-mono text-xs text-text-subtle opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-accent">
+                        &rarr;
+                      </span>
+                    </button>
+                  ))
+                }
+              </div>
+
+              <Pagination
+                id={`group-tools-pagination-${group.id}`}
+                pageSize={toolsPerGroupPageSize}
+                totalItems={group.tools.length}
+                itemLabel="tools"
+                class="!mt-5 border-t border-border/60 pt-4"
+              />
+            </section>
+          ))
+        }
+      </div>
+
+      <Pagination
+        id="service-groups-pagination"
+        pageSize={groupsPageSize}
+        totalItems={category.groups.length}
+        itemLabel="service groups"
+      />
+
+      <!-- Explore Other Categories -->
+      <div class="mt-12 border-t border-border pt-10">
+        <div class="flex items-center justify-between gap-4">
+          <h2 class="text-sm sm:text-base font-semibold text-text">
+            Explore other categories
+          </h2>
+          <a
+            href="/skills"
+            class="font-mono text-xs text-accent hover:underline"
+          >
+            All 8 categories &rarr;
+          </a>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2.5">
+          {
+            otherCategories.map((cat) => (
+              <a
+                href={`/skills/${cat.id}/`}
+                class="btn-dynamic inline-flex items-center gap-2 rounded-xl border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated"
+              >
+                <SkillIcon name={cat.icon} class="h-4 w-4 text-accent" />
+                <span>{cat.shortTitle}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script
+    is:inline
+    id="category-tools-data"
+    type="application/json"
+    set:html={JSON.stringify(allTools)}
+  />
+  <script
+    is:inline
+    id="category-projects-data"
+    type="application/json"
+    set:html={JSON.stringify(projectIndex)}
+  />
+
+  <ToolDrawer
+    projectFilter={category.projectCategoryFilter}
+    projectFilterLabel={category.projectFilterLabel}
+  />
+</BaseLayout>
+
+<script>
+  import { createPaginator } from '../../scripts/paginate';
+
+  function initCategoryServiceFilters(): void {
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-group-filter]');
+    const groupsList = document.getElementById('service-groups-list');
+    const groupsPaginationEl = document.getElementById('service-groups-pagination');
+
+    if (!groupsList) return;
+
+    const toolPaginators = Array.from(
+      groupsList.querySelectorAll<HTMLElement>('[data-paginate-container]')
+    ).map((container) => {
+      const paginationId = container.dataset.paginationTarget ?? '';
+      const paginationEl = document.getElementById(paginationId);
+      return paginationEl
+        ? {
+            container,
+            paginator: createPaginator({
+              container,
+              itemSelector: '[data-tool-trigger]',
+              paginationEl,
+            }),
+          }
+        : null;
+    }).filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+
+    let selectedGroup = 'all';
+
+    const groupPaginator = groupsPaginationEl
+      ? createPaginator({
+          container: groupsList,
+          itemSelector: '[data-service-group]',
+          paginationEl: groupsPaginationEl,
+          matchesFilter: (sec) =>
+            selectedGroup === 'all' || sec.dataset.serviceGroup === selectedGroup,
+        })
+      : null;
+
+    const activeClasses = ['border-accent', 'bg-accent-soft', 'text-accent'];
+    const inactiveClasses = ['border-border-strong', 'bg-surface', 'text-text'];
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedGroup = btn.dataset.groupFilter ?? 'all';
+
+        filterButtons.forEach((b) => {
+          const isCurrent = b === btn;
+          b.setAttribute('aria-pressed', String(isCurrent));
+          activeClasses.forEach((c) => b.classList.toggle(c, isCurrent));
+          inactiveClasses.forEach((c) => b.classList.toggle(c, !isCurrent));
+        });
+
+        groupPaginator?.refresh(true);
+      });
+    });
+
+    // If deep-linked via ?tool=..., ensure its group & tool page are revealed
+    const initialTool = new URLSearchParams(window.location.search).get('tool');
+    if (initialTool) {
+      groupPaginator?.revealItem((sec) =>
+        Boolean(sec.querySelector(`[data-tool-trigger="${CSS.escape(initialTool)}"]`))
+      );
+      toolPaginators.forEach(({ container, paginator }) => {
+        if (container.querySelector(`[data-tool-trigger="${CSS.escape(initialTool)}"]`)) {
+          paginator.revealItem((el) => el.dataset.toolTrigger === initialTool);
+        }
+      });
+    }
+  }
+
+  initCategoryServiceFilters();
+</script>

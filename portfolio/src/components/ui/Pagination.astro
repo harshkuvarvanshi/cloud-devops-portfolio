@@ -1,0 +1,47 @@
+---
+interface Props {
+  id: string;
+  pageSize: number;
+  totalItems: number;
+  itemLabel?: string;
+  class?: string;
+}
+
+const {
+  id,
+  pageSize,
+  totalItems,
+  itemLabel = 'items',
+  class: className = '',
+} = Astro.props;
+---
+
+<div
+  id={id}
+  data-pagination
+  data-page-size={pageSize}
+  data-item-label={itemLabel}
+  class={`mt-6 flex flex-wrap items-center justify-between gap-3 ${totalItems <= pageSize ? 'hidden' : ''} ${className}`}
+>
+  <p data-pagination-summary class="font-mono text-xs text-text-muted"></p>
+
+  <div class="flex flex-wrap items-center gap-1.5" data-pagination-controls>
+    <button
+      type="button"
+      data-page-prev
+      class="btn-dynamic rounded-lg border border-border-strong bg-surface px-3 py-1.5 font-mono text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
+    >
+      &larr; Prev
+    </button>
+
+    <div class="flex flex-wrap items-center gap-1" data-page-numbers></div>
+
+    <button
+      type="button"
+      data-page-next
+      class="btn-dynamic rounded-lg border border-border-strong bg-surface px-3 py-1.5 font-mono text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated disabled:pointer-events-none disabled:opacity-40 cursor-pointer"
+    >
+      Next &rarr;
+    </button>
+  </div>
+</div>

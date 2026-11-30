@@ -1,0 +1,131 @@
+---
+import { skillCategories, popularTools, getTotalToolCount } from '../../data/content';
+import SkillIcon from '../ui/SkillIcon.astro';
+import Pagination from '../ui/Pagination.astro';
+
+interface Props {
+  categoriesPageSize?: number;
+  toolsPageSize?: number;
+}
+
+const { categoriesPageSize = 4, toolsPageSize = 12 } = Astro.props;
+---
+
+<section id="skills" class="scroll-mt-20 border-t border-border py-14 sm:py-18 lg:py-20">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-text">
+          Skills &amp; tools
+        </h2>
+        <p class="mt-1.5 text-sm sm:text-base text-text-muted">
+          Choose a technology category to explore services, practical experience, and related projects.
+        </p>
+      </div>
+      <a
+        href="/skills"
+        class="group inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-xs sm:text-sm text-accent transition-all duration-200 hover:bg-accent-soft hover:-translate-y-0.5"
+      >
+        <span>Open Skills Hub</span>
+        <span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+      </a>
+    </div>
+
+    <!-- Technology Categories (Paginated) -->
+    <div
+      id="skills-categories-grid"
+      data-paginate-container
+      data-pagination-target="skills-categories-pagination"
+      data-paginate-item="[data-skill-category-card]"
+      class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+    >
+      {
+        skillCategories.map((cat, idx) => {
+          const toolCount = getTotalToolCount(cat);
+          return (
+            <a
+              href={`/skills/${cat.id}/`}
+              data-skill-category-card
+              class={`hero-spotlight group flex flex-col justify-between rounded-2xl border border-border-strong bg-surface p-5 transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:bg-surface-elevated hover:shadow-[0_0_28px_-6px_var(--color-accent-glow)] ${idx >= categoriesPageSize ? 'hidden' : ''}`}
+            >
+              <div class="relative z-10">
+                <div class="flex items-center justify-between gap-3">
+                  <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-border-strong bg-bg text-accent transition-all duration-200 group-hover:scale-105 group-hover:border-accent group-hover:bg-accent-soft">
+                    <SkillIcon name={cat.icon} class="h-5 w-5" />
+                  </span>
+                  <span class="font-mono text-[11px] font-medium text-text-muted transition-colors group-hover:text-accent">
+                    {toolCount} tools
+                  </span>
+                </div>
+
+                <h3 class="mt-4 text-sm sm:text-base font-semibold text-text transition-colors duration-200 group-hover:text-accent">
+                  {cat.title}
+                </h3>
+                <p class="mt-1.5 text-xs sm:text-sm leading-relaxed text-text-muted transition-colors duration-200 group-hover:text-text">
+                  {cat.summary}
+                </p>
+              </div>
+
+              <div class="relative z-10 mt-4 flex items-center justify-between border-t border-border/70 pt-3 font-mono text-xs text-accent">
+                <span>Browse category</span>
+                <span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+
+    <Pagination
+      id="skills-categories-pagination"
+      pageSize={categoriesPageSize}
+      totalItems={skillCategories.length}
+      itemLabel="categories"
+    />
+
+    <!-- Quick Jump Tools (Paginated) -->
+    <div class="mt-10 rounded-2xl border border-border-strong bg-surface p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-sm sm:text-base font-semibold text-text">
+          Quick inspect popular tools
+        </h3>
+        <span class="font-mono text-xs text-text-muted">
+          Opens category page &amp; tool detail drawer
+        </span>
+      </div>
+
+      <div
+        id="skills-popular-tools-grid"
+        data-paginate-container
+        data-pagination-target="skills-popular-pagination"
+        data-paginate-item="[data-popular-tool]"
+        class="mt-4 flex flex-wrap gap-2"
+      >
+        {
+          popularTools.map((tool, idx) => (
+            <a
+              href={`/skills/${tool.categoryId}/?tool=${tool.toolId}`}
+              data-popular-tool
+              class={`btn-dynamic rounded-lg border border-border-strong bg-bg px-3 py-1.5 font-mono text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-accent-soft hover:text-accent hover:shadow-[0_0_16px_-4px_var(--color-accent-glow)] active:scale-95 ${idx >= toolsPageSize ? 'hidden' : ''}`}
+            >
+              {tool.label}
+            </a>
+          ))
+        }
+      </div>
+
+      <Pagination
+        id="skills-popular-pagination"
+        pageSize={toolsPageSize}
+        totalItems={popularTools.length}
+        itemLabel="tools"
+        class="!mt-4 border-t border-border/60 pt-4"
+      />
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initDeclarativePaginators } from '../../scripts/paginate';
+  initDeclarativePaginators();
+</script>

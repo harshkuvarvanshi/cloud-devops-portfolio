@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SkillIcon from '../../components/ui/SkillIcon.astro';
+import Pagination from '../../components/ui/Pagination.astro';
+import { profile, skillCategories, getTotalToolCount } from '../../data/content';
+
+const hubPageSize = 6;
+---
+
+<BaseLayout
+  title={`Skills & Tools | ${profile.brandName}`}
+  description="Categorized overview of Cloud Platforms (AWS), Infrastructure as Code, Containers, CI/CD, DevSecOps, Observability, Linux/Scripting, and Networking tools."
+>
+  <section class="py-12 sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-text-muted">
+        <a href="/" class="hover:text-accent transition-colors">Home</a>
+        <span>/</span>
+        <span class="text-text">Skills &amp; Tools</span>
+      </div>
+
+      <!-- Hub Header -->
+      <div class="mt-6 rounded-2xl border border-border-strong bg-surface p-6 sm:p-8 shadow-glow">
+        <p class="font-mono text-xs sm:text-sm font-medium text-accent">
+          Skills &amp; Tools Overview
+        </p>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-text">
+          My DevOps <span class="text-accent">Technology Stack</span>
+        </h1>
+        <p class="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-text-muted">
+          A categorized view of the cloud services, infrastructure tools, pipelines, and observability platforms I use to build, automate, secure, and operate production infrastructure.
+        </p>
+      </div>
+
+      <!-- Category Cards (Paginated) -->
+      <div
+        id="skills-hub-grid"
+        data-paginate-container
+        data-pagination-target="skills-hub-pagination"
+        data-paginate-item="[data-hub-category-card]"
+        class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-2"
+      >
+        {
+          skillCategories.map((cat, idx) => {
+            const toolCount = getTotalToolCount(cat);
+            return (
+              <a
+                href={`/skills/${cat.id}/`}
+                data-hub-category-card
+                class={`hero-spotlight group flex items-center justify-between gap-5 rounded-2xl border border-border-strong bg-surface p-5 sm:p-6 transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:bg-surface-elevated hover:shadow-[0_0_32px_-6px_var(--color-accent-glow)] ${idx >= hubPageSize ? 'hidden' : ''}`}
+              >
+                <div class="relative z-10 flex items-start gap-4 min-w-0">
+                  <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border-strong bg-bg text-accent transition-all duration-200 group-hover:scale-105 group-hover:border-accent group-hover:bg-accent-soft">
+                    <SkillIcon name={cat.icon} class="h-6 w-6" />
+                  </span>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h2 class="text-base sm:text-lg font-bold text-text transition-colors group-hover:text-accent">
+                        {cat.title}
+                      </h2>
+                      <span class="rounded-full border border-border-strong bg-bg px-2 py-0.5 font-mono text-[11px] text-text-muted">
+                        {toolCount} tools
+                      </span>
+                    </div>
+                    <p class="mt-1 text-xs sm:text-sm text-text-muted transition-colors group-hover:text-text">
+                      {cat.summary}
+                    </p>
+                  </div>
+                </div>
+                <span class="relative z-10 shrink-0 font-mono text-sm text-accent transition-transform duration-200 group-hover:translate-x-1">
+                  &rarr;
+                </span>
+              </a>
+            );
+          })
+        }
+      </div>
+
+      <Pagination
+        id="skills-hub-pagination"
+        pageSize={hubPageSize}
+        totalItems={skillCategories.length}
+        itemLabel="categories"
+      />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initDeclarativePaginators } from '../../scripts/paginate';
+  initDeclarativePaginators();
+</script>

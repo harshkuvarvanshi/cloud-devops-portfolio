@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Badge from '../../components/ui/Badge.astro';
+import Button from '../../components/ui/Button.astro';
+import { projects, splitInlineCode, type ProjectEntry } from '../../data/content';
+
+export async function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: ProjectEntry;
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout
+  title={`${project.title} | Portfolio`}
+  description={project.summary}
+>
+  <article class="py-12 sm:py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <!-- Breadcrumb -->
+      <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-text-muted">
+        <a href="/" class="hover:text-accent transition-colors">Home</a>
+        <span>/</span>
+        <a href="/projects" class="hover:text-accent transition-colors">Projects</a>
+        <span>/</span>
+        <span class="text-text">{project.slug}</span>
+      </div>
+
+      <!-- Header -->
+      <header class="mt-6">
+        <div class="flex flex-wrap gap-2">
+          {
+            project.category.map((cat) => (
+              <Badge variant="neutral">{cat}</Badge>
+            ))
+          }
+        </div>
+
+        <h1 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-text">
+          {project.title}
+        </h1>
+
+        <p class="mt-3 text-base sm:text-lg leading-relaxed text-text-muted">
+          {project.summary}
+        </p>
+
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          {
+            project.tags.map((tag) => (
+              <Badge variant="accent">{tag}</Badge>
+            ))
+          }
+        </div>
+
+        {
+          project.repoUrl && (
+            <div class="mt-6 flex flex-wrap gap-3">
+              <Button href={project.repoUrl} variant="secondary" size="sm" target="_blank">
+                View Repository
+              </Button>
+              <Button href="/projects" variant="ghost" size="sm">
+                &larr; All projects
+              </Button>
+            </div>
+          )
+        }
+      </header>
+
+      <!-- Key Metrics -->
+      {
+        project.metrics && project.metrics.length > 0 && (
+          <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            {project.metrics.map((metric) => (
+              <div class="rounded-2xl border border-border-strong bg-surface p-4">
+                <div class="text-xs font-medium text-text-muted">{metric.label}</div>
+                <div class="mt-1 font-mono text-lg font-bold text-accent">
+                  {metric.value}
+                </div>
+              </div>
+            ))}
+          </div>
+        )
+      }
+
+      <!-- Architecture Diagram with Lightbox Trigger -->
+      {
+        project.architectureImage && (
+          <div class="mt-8">
+            <div class="flex items-center justify-between mb-2.5">
+              <h2 class="font-mono text-xs font-semibold uppercase tracking-wider text-text-muted">
+                Architecture Diagram
+              </h2>
+              <span class="font-mono text-xs text-accent">Click to expand</span>
+            </div>
+            <button
+              type="button"
+              data-lightbox-src={project.architectureImage}
+              data-lightbox-title={`${project.title} — Architecture`}
+              data-lightbox-caption={project.summary}
+              class="group block w-full overflow-hidden rounded-2xl border border-border-strong bg-surface p-3 text-left transition-colors hover:border-accent cursor-zoom-in"
+            >
+              <img
+                src={project.architectureImage}
+                alt={`${project.title} architecture diagram`}
+                class="w-full rounded-xl object-contain"
+              />
+            </button>
+          </div>
+        )
+      }
+
+      <!-- Case Study Sections -->
+      <div
+        class="mt-10 space-y-6 border-t border-border pt-8 text-sm sm:text-base leading-relaxed text-text-muted [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-text [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-2 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:space-y-2 [&_strong]:text-text [&_code]:rounded [&_code]:bg-surface [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:font-mono [&_code]:text-xs [&_code]:text-accent"
+      >
+        {
+          project.sections.map((section) => (
+            <section>
+              <h2>{section.heading}</h2>
+              {section.paragraphs?.map((para) => (
+                <p class="mt-3">
+                  {splitInlineCode(para).map((seg) =>
+                    seg.isCode ? <code>{seg.text}</code> : seg.text
+                  )}
+                </p>
+              ))}
+              {section.items && section.items.length > 0 && section.listStyle === 'ordered' && (
+                <ol class="mt-3">
+                  {section.items.map((item) => (
+                    <li>
+                      {item.label && <strong>{item.label}: </strong>}
+                      {splitInlineCode(item.text).map((seg) =>
+                        seg.isCode ? <code>{seg.text}</code> : seg.text
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              )}
+              {section.items && section.items.length > 0 && section.listStyle !== 'ordered' && (
+                <ul class="mt-3">
+                  {section.items.map((item) => (
+                    <li>
+                      {item.label && <strong>{item.label}: </strong>}
+                      {splitInlineCode(item.text).map((seg) =>
+                        seg.isCode ? <code>{seg.text}</code> : seg.text
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </article>
+
+  <script>
+    import '../../scripts/lightbox';
+  </script>
+</BaseLayout>

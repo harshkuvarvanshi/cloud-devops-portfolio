@@ -1,0 +1,29 @@
+---
+import { profile, socials } from '../../data/content';
+---
+
+<footer class="border-t border-border bg-bg">
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+    <div class="group flex items-center gap-2 font-mono text-xs text-text-muted transition-colors duration-200 hover:text-text">
+      <span class="text-accent transition-transform duration-200 group-hover:scale-110">&lt;/&gt;</span>
+      <span>{profile.brandName}</span>
+      <span class="text-border-strong">·</span>
+      <span>{profile.footerTagline}</span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 text-xs text-text-muted">
+      {
+        socials.map((s) => (
+          <a
+            href={s.href}
+            target={s.href.startsWith('http') ? '_blank' : undefined}
+            rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            class="rounded-md px-2 py-1 transition-all duration-200 hover:bg-accent-soft hover:text-accent hover:-translate-y-0.5"
+          >
+            {s.name}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</footer>

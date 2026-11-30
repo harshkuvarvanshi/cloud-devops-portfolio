@@ -1,0 +1,15 @@
+[
+  {
+    "role": "Software Engineer I",
+    "company": "Zimetrics Technologies",
+    "period": "Current",
+    "location": "India",
+    "summary": "Working at the intersection of cloud infrastructure, automation, and software development to deliver reliable and scalable cloud solutions.",
+    "highlights": [
+      "Designing and managing AWS infrastructure and automating provisioning with Terraform (IaC).",
+      "Building and streamlining CI/CD pipelines with GitHub Actions and Jenkins.",
+      "Containerizing workloads with Docker and automating workflows on Linux with Python."
+    ],
+    "tags": ["AWS", "Terraform", "Docker", "GitHub Actions", "Jenkins", "Python", "Linux"]
+  }
+]

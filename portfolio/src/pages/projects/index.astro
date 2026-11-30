@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Projects from '../../components/sections/Projects.astro';
+---
+
+<BaseLayout
+  title="Projects | Cloud & DevOps Engineer Portfolio"
+  description="Browse cloud infrastructure, IaC, DevSecOps CI/CD, and observability architecture projects."
+>
+  <section class="pt-12 pb-4 sm:pt-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <a
+        href="/"
+        class="inline-flex items-center gap-1.5 font-mono text-xs text-text-muted hover:text-accent transition-colors"
+      >
+        &larr; Back to home
+      </a>
+      <h1 class="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight text-text">
+        Architecture &amp; Projects
+      </h1>
+      <p class="mt-2 max-w-2xl text-sm sm:text-base text-text-muted">
+        Production infrastructure modules, Kubernetes platforms, DevSecOps pipelines, and observability stacks. Filter by domain or select a card to inspect its architecture.
+      </p>
+    </div>
+  </section>
+
+  <Projects showHeading={false} />
+</BaseLayout>

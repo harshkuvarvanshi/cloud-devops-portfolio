@@ -1,0 +1,35 @@
+---
+interface Props {
+  href?: string;
+  hoverable?: boolean;
+  class?: string;
+  id?: string;
+  dataAttributes?: Record<string, string>;
+}
+
+const {
+  href,
+  hoverable = false,
+  class: className = '',
+  id,
+  dataAttributes = {},
+} = Astro.props;
+
+const base =
+  'rounded-2xl border border-border-strong bg-surface p-5 sm:p-6 transition-all duration-200';
+const hoverStyles = hoverable
+  ? 'hover:border-accent hover:bg-surface-elevated hover:shadow-[0_0_30px_-6px_var(--color-accent-glow)] hover:-translate-y-1'
+  : '';
+---
+
+{
+  href ? (
+    <a id={id} href={href} class={`block ${base} ${hoverStyles} ${className}`} {...dataAttributes}>
+      <slot />
+    </a>
+  ) : (
+    <div id={id} class={`${base} ${hoverStyles} ${className}`} {...dataAttributes}>
+      <slot />
+    </div>
+  )
+}

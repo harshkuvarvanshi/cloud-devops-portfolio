@@ -1,0 +1,134 @@
+---
+import { profile, socials } from '../../data/content';
+import Button from '../ui/Button.astro';
+import GitHubIcon from '../ui/GitHubIcon.astro';
+import MobileMenu from './MobileMenu.astro';
+
+const navLinks = [
+  { label: 'About', href: '/#about' },
+  { label: 'Skills & Tools', href: '/#skills' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Contact', href: '/#contact' },
+];
+
+const githubUrl = socials.find((s) => s.icon === 'github')?.href ?? profile.contact.githubUrl;
+---
+
+<header class="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <!-- Brand -->
+    <a
+      href="/"
+      class="group inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 -ml-2.5 font-mono text-sm font-semibold tracking-tight text-text transition-all duration-200 hover:bg-accent-soft hover:text-accent hover:-translate-y-0.5"
+    >
+      <span class="text-accent transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6">&lt;/&gt;</span>
+      <span>{profile.brandName}</span>
+    </a>
+
+    <!-- Desktop / Laptop Navigation -->
+    <nav class="hidden md:flex items-center gap-2 lg:gap-3" aria-label="Primary">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="group relative rounded-lg px-3 py-1.5 text-sm font-medium text-text-muted transition-all duration-200 hover:bg-accent-soft/70 hover:text-text hover:-translate-y-0.5"
+          >
+            <span>{link.label}</span>
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute inset-x-3 bottom-0.5 h-0.5 origin-center scale-x-0 rounded-full bg-accent transition-transform duration-200 group-hover:scale-x-100"
+            />
+          </a>
+        ))
+      }
+      <button
+        type="button"
+        data-theme-toggle
+        class="btn-dynamic ml-2 rounded-lg border border-border-strong bg-surface px-3.5 py-1.5 text-sm font-medium text-text transition-all duration-200 hover:border-accent hover:text-accent hover:bg-surface-elevated hover:-translate-y-0.5 hover:shadow-[0_6px_20px_-6px_var(--color-accent-glow)] active:translate-y-0 active:scale-[0.98]"
+        aria-label="Toggle color theme"
+      >
+        <span data-theme-label>Theme</span>
+      </button>
+      <a
+        href={githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-dynamic group inline-flex items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 py-1.5 text-sm font-medium text-text transition-all duration-200 hover:border-accent hover:text-accent hover:bg-surface-elevated hover:-translate-y-0.5 hover:shadow-[0_6px_20px_-6px_var(--color-accent-glow)] active:translate-y-0 active:scale-[0.98]"
+        aria-label="GitHub profile"
+      >
+        <GitHubIcon class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110" />
+        <span>GitHub</span>
+      </a>
+      <Button href={profile.resumePath} variant="primary" size="sm" download>
+        Resume
+      </Button>
+    </nav>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="inline-flex md:hidden items-center justify-center rounded-lg border border-border-strong bg-surface p-2 text-text transition-all duration-200 hover:border-accent hover:text-accent hover:bg-surface-elevated hover:-translate-y-0.5 hover:shadow-[0_0_16px_-4px_var(--color-accent-glow)] active:scale-95"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Open navigation menu"
+    >
+      <svg
+        id="mobile-menu-icon-open"
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="4" y1="7" x2="20" y2="7" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="17" x2="20" y2="17" />
+      </svg>
+      <svg
+        id="mobile-menu-icon-close"
+        class="hidden h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <MobileMenu links={navLinks} githubUrl={githubUrl} />
+</header>
+
+<script is:inline>
+  (function () {
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('mobile-menu-icon-open');
+    const iconClose = document.getElementById('mobile-menu-icon-close');
+
+    if (!toggleBtn || !menu || !iconOpen || !iconClose) return;
+
+    const setOpen = (open) => {
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('hidden', !open);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+  })();
+</script>

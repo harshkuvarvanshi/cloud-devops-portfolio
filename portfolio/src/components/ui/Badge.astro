@@ -1,0 +1,17 @@
+---
+interface Props {
+  variant?: 'accent' | 'neutral';
+  class?: string;
+}
+
+const { variant = 'accent', class: className = '' } = Astro.props;
+
+const styles =
+  variant === 'accent'
+    ? 'text-accent font-mono text-xs font-medium'
+    : 'inline-flex items-center rounded-md border border-border px-2.5 py-1 text-xs font-mono text-text-muted bg-bg';
+---
+
+<span class={`${styles} ${className}`}>
+  <slot />
+</span>

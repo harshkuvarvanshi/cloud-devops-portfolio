@@ -1,0 +1,233 @@
+[
+  {
+    "slug": "aws-terraform",
+    "title": "Production-ready AWS infrastructure",
+    "summary": "VPC, ALB and ECS provisioned with reusable Terraform modules, remote state and per-environment config.",
+    "category": ["AWS", "IaC"],
+    "tags": ["Terraform", "AWS", "VPC", "ALB"],
+    "tools": ["Terraform", "AWS", "VPC", "ALB", "ECS", "S3", "DynamoDB"],
+    "featured": true,
+    "order": 1,
+    "architectureImage": "/images/architecture/aws-terraform.svg",
+    "repoUrl": "https://github.com/your-username/aws-terraform-infra",
+    "metrics": [
+      { "label": "Provision time", "value": "< 8 min" },
+      { "label": "Availability Zones", "value": "3 AZs" },
+      { "label": "Drift checks", "value": "Automated" }
+    ],
+    "sections": [
+      {
+        "heading": "Overview",
+        "paragraphs": [
+          "Designed a modular AWS foundation using Terraform with strict isolation between `dev`, `staging`, and `prod` environments. All state files are encrypted in Amazon S3 with DynamoDB state locking."
+        ]
+      },
+      {
+        "heading": "Architecture Highlights",
+        "listStyle": "bullet",
+        "items": [
+          {
+            "label": "Network Isolation",
+            "text": "Multi-AZ VPC with public subnets for Application Load Balancers and private subnets for ECS Fargate tasks."
+          },
+          {
+            "label": "Zero-Trust Security Groups",
+            "text": "Least-privilege ingress/egress rules allowing traffic only from the ALB to application containers."
+          },
+          {
+            "label": "Reusable Modules",
+            "text": "Versioned Terraform modules for VPC networking, ECS service autoscaling, and IAM execution roles."
+          }
+        ]
+      },
+      {
+        "heading": "Key Outcomes",
+        "listStyle": "bullet",
+        "items": [
+          {
+            "text": "Reduced new environment bootstrap time from days of manual console clicks to under 8 minutes."
+          },
+          {
+            "text": "Eliminated configuration drift with scheduled `terraform plan` checks in CI."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "devsecops-pipeline",
+    "title": "End-to-end DevSecOps pipeline",
+    "summary": "GitHub Actions pipeline with secret scanning, SonarQube quality gates and Trivy image scans before deploy.",
+    "category": ["CI/CD"],
+    "tags": ["GitHub Actions", "Trivy", "SonarQube"],
+    "tools": ["GitHub Actions", "Trivy", "SonarQube", "Docker", "Gitleaks", "AWS"],
+    "featured": true,
+    "order": 2,
+    "architectureImage": "/images/architecture/devsecops-pipeline.svg",
+    "repoUrl": "https://github.com/your-username/devsecops-pipeline",
+    "metrics": [
+      { "label": "Security gates", "value": "4 automated" },
+      { "label": "Critical CVEs", "value": "0 in prod" },
+      { "label": "Deploy cadence", "value": "15+ / day" }
+    ],
+    "sections": [
+      {
+        "heading": "Overview",
+        "paragraphs": [
+          "Built a shift-left DevSecOps workflow in GitHub Actions that validates every pull request and blocks insecure artifacts before they reach production."
+        ]
+      },
+      {
+        "heading": "Pipeline Stages",
+        "listStyle": "ordered",
+        "items": [
+          {
+            "label": "Secret & SAST Scanning",
+            "text": "Gitleaks scans commits for credentials while SonarQube enforces code quality gates and coverage thresholds."
+          },
+          {
+            "label": "Container Hardening",
+            "text": "Multi-stage Docker builds using distroless non-root base images."
+          },
+          {
+            "label": "Vulnerability Gate",
+            "text": "Trivy scans OS packages and application dependencies, failing builds on `HIGH` or `CRITICAL` CVEs."
+          },
+          {
+            "label": "OIDC Deployment",
+            "text": "Short-lived AWS IAM credentials via GitHub OIDC—zero static access keys stored in secrets."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "eks-platform",
+    "title": "Kubernetes platform on EKS",
+    "summary": "Helm-based releases, autoscaling and GitOps with Argo CD across staging and production.",
+    "category": ["AWS", "CI/CD"],
+    "tags": ["EKS", "Helm", "Argo CD"],
+    "tools": ["EKS", "Helm", "Argo CD", "Kubernetes", "AWS", "Docker"],
+    "featured": true,
+    "order": 3,
+    "architectureImage": "/images/architecture/eks-platform.svg",
+    "repoUrl": "https://github.com/your-username/eks-gitops-platform",
+    "metrics": [
+      { "label": "Deployment model", "value": "GitOps" },
+      { "label": "Recovery RTO", "value": "< 2 min" },
+      { "label": "Autoscaling", "value": "HPA + Karpenter" }
+    ],
+    "sections": [
+      {
+        "heading": "Overview",
+        "paragraphs": [
+          "Engineered a multi-environment Amazon EKS cluster standardized around Helm charts and declarative GitOps synchronization via Argo CD."
+        ]
+      },
+      {
+        "heading": "Architecture Highlights",
+        "listStyle": "bullet",
+        "items": [
+          {
+            "label": "Declarative GitOps",
+            "text": "Argo CD watches environment overlays and reconciles cluster drift automatically."
+          },
+          {
+            "label": "Elastic Compute",
+            "text": "Horizontal Pod Autoscaler paired with Karpenter node provisioning to right-size EC2 spot and on-demand capacity."
+          },
+          {
+            "label": "Zero-Downtime Rollouts",
+            "text": "Readiness probes, PodDisruptionBudgets, and rolling update strategies ensure uninterrupted service during deploys."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "observability-stack",
+    "title": "Observability stack",
+    "summary": "Prometheus and Grafana dashboards for CPU, memory and request rate, with alerts to Slack.",
+    "category": ["Monitoring"],
+    "tags": ["Prometheus", "Grafana"],
+    "tools": ["Prometheus", "Grafana", "CloudWatch", "Kubernetes", "Helm"],
+    "featured": false,
+    "order": 4,
+    "architectureImage": "/images/architecture/observability-stack.svg",
+    "repoUrl": "https://github.com/your-username/observability-stack",
+    "metrics": [
+      { "label": "MTTD", "value": "< 60 sec" },
+      { "label": "Dashboards", "value": "RED + USE" },
+      { "label": "Alert routing", "value": "Slack + Pager" }
+    ],
+    "sections": [
+      {
+        "heading": "Overview",
+        "paragraphs": [
+          "Implemented a unified metrics and alerting platform using kube-prometheus-stack so engineering teams spot latency spikes and saturation before users are impacted."
+        ]
+      },
+      {
+        "heading": "Key Features",
+        "listStyle": "bullet",
+        "items": [
+          {
+            "label": "RED & Golden Signals",
+            "text": "Pre-built Grafana dashboards tracking request rate, error percentage, and p95/p99 latency."
+          },
+          {
+            "label": "Actionable Alerting",
+            "text": "Alertmanager rules tuned to eliminate alert fatigue, routing severity-tagged notifications directly to Slack channels."
+          },
+          {
+            "label": "Infrastructure Visibility",
+            "text": "Node exporter, kube-state-metrics, and CloudWatch exporter combined into one pane of glass."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "terragrunt-multi-account",
+    "title": "Terragrunt multi-account setup",
+    "summary": "DRY configuration for dev, stage and prod accounts with shared modules and state locking.",
+    "category": ["AWS", "IaC"],
+    "tags": ["Terragrunt", "S3", "DynamoDB"],
+    "tools": ["Terragrunt", "Terraform", "AWS", "S3", "DynamoDB"],
+    "featured": false,
+    "order": 5,
+    "architectureImage": "/images/architecture/aws-terraform.svg",
+    "repoUrl": "https://github.com/your-username/terragrunt-multi-account",
+    "metrics": [
+      { "label": "Code duplication", "value": "-75%" },
+      { "label": "Accounts", "value": "4 AWS accounts" },
+      { "label": "State backend", "value": "S3 + DynamoDB" }
+    ],
+    "sections": [
+      {
+        "heading": "Overview",
+        "paragraphs": [
+          "Structured a DRY multi-account AWS Landing Zone using Terragrunt to manage shared infrastructure modules cleanly across development, staging, production, and security accounts."
+        ]
+      },
+      {
+        "heading": "Key Features",
+        "listStyle": "bullet",
+        "items": [
+          {
+            "label": "Inherited Root Configuration",
+            "text": "Central `terragrunt.hcl` generates provider blocks and remote S3/DynamoDB backends dynamically per account and region."
+          },
+          {
+            "label": "Dependency Graph Orchestration",
+            "text": "`run-all apply` resolves VPC, IAM, and EKS dependencies in the exact topological order."
+          },
+          {
+            "label": "Blast Radius Control",
+            "text": "Small, focused state files per service component minimize risk during infrastructure updates."
+          }
+        ]
+      }
+    ]
+  }
+]

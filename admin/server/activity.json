@@ -1,0 +1,58 @@
+[
+  {
+    "id": "1796036616946",
+    "action": "Updated Profile Information",
+    "detail": "Harsh Kuvarvanshi details updated",
+    "timestamp": 1796036616946,
+    "type": "profile"
+  },
+  {
+    "id": "1796036271226",
+    "action": "Updated Profile Information",
+    "detail": "Harsh Kuvarvanshi details updated",
+    "timestamp": 1796036271226,
+    "type": "profile"
+  },
+  {
+    "id": "1796036192167",
+    "action": "Updated Profile Information",
+    "detail": "Harsh Kuvarvanshi details updated",
+    "timestamp": 1796036192167,
+    "type": "profile"
+  },
+  {
+    "id": "1796034823786",
+    "action": "Updated Profile Information",
+    "detail": "Harsh Kuvarvanshi details updated",
+    "timestamp": 1796034823786,
+    "type": "profile"
+  },
+  {
+    "id": "1",
+    "action": "Updated Skills",
+    "detail": "3 tools added to Cloud Platforms",
+    "timestamp": 1796027609321,
+    "type": "skills"
+  },
+  {
+    "id": "2",
+    "action": "Edited Project",
+    "detail": "EKS CI/CD Pipeline",
+    "timestamp": 1795948409321,
+    "type": "projects"
+  },
+  {
+    "id": "3",
+    "action": "Updated Profile Information",
+    "detail": "Headline and Bio updated",
+    "timestamp": 1795862009321,
+    "type": "profile"
+  },
+  {
+    "id": "4",
+    "action": "Added Certification",
+    "detail": "AWS SAA-C03",
+    "timestamp": 1795775609321,
+    "type": "certifications"
+  }
+]

@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en" class="dark"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Package portable microservices and run resilient, self-healing Kubernetes platforms with GitOps delivery."><link rel="icon" type="image/svg+xml" href="/icons/terminal.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet"><title>Containers &amp; Orchestration | Skills &amp; Tools | Harsh Kuvarvanshi</title><script>
+      (function () {
+        const stored = localStorage.getItem('portfolio-theme');
+        const prefersLight =
+          window.matchMedia &&
+          window.matchMedia('(prefers-color-scheme: light)').matches;
+        const theme = stored === 'light' || stored === 'dark' ? stored : prefersLight ? 'light' : 'dark';
+        document.documentElement.classList.remove('dark', 'light');
+        document.documentElement.classList.add(theme);
+      })();
+    </script><link rel="stylesheet" href="/_astro/index.BSJkGuN8.css"><script type="module" src="/_astro/hoisted.CMcyr6OC.js"></script></head> <body class="flex min-h-screen flex-col bg-bg text-text antialiased"> <header class="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur-md"> <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8"> <!-- Brand --> <a href="/" class="group inline-flex items-center gap-2 rounded-lg px-2.5 py-1.5 -ml-2.5 font-mono text-sm font-semibold tracking-tight text-text transition-all duration-200 hover:bg-accent-soft hover:text-accent hover:-translate-y-0.5"> <span class="text-accent transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6">&lt;/&gt;</span> <span>Harsh Kuvarvanshi</span> </a> <!-- Desktop / Laptop Navigation --> <nav class="hidden md:flex items-center gap-2 lg:gap-3" aria-label="Primary"> <a href="/#about" class="group relative rounded-lg px-3 py-1.5 text-sm font-medium text-text-muted transition-all duration-200 hover:bg-accent-soft/70 hover:text-text hover:-translate-y-0.5"> <span>About</span> <span aria-hidden="true" class="pointer-events-none absolute inset-x-3 bottom-0.5 h-0.5 origin-center scale-x-0 rounded-full bg-accent transition-transform duration-200 group-hover:scale-x-100"></span> </a><a href="/#skills" class="group relative rounded-lg px-3 py-1.5 text-sm font-medium text-text-muted transition-all duration-200 hover:bg-accent-soft/70 hover:text-text hover:-translate-y-0.5"> <span>Skills &amp; Tools</span> <span aria-hidden="true" class="pointer-events-none absolute inset-x-3 bottom-0.5 h-0.5 origin-center scale-x-0 rounded-full bg-accent transition-transform duration-200 group-hover:scale-x-100"></span> </a><a href="/#projects" class="group relative rounded-lg px-3 py-1.5 text-sm font-medium text-text-muted transition-all duration-200 hover:bg-accent-soft/70 hover:text-text hover:-translate-y-0.5"> <span>Projects</span> <span aria-hidden="true" class="pointer-events-none absolute inset-x-3 bottom-0.5 h-0.5 origin-center scale-x-0 rounded-full bg-accent transition-transform duration-200 group-hover:scale-x-100"></span> </a><a href="/#contact" class="group relative rounded-lg px-3 py-1.5 text-sm font-medium text-text-muted transition-all duration-200 hover:bg-accent-soft/70 hover:text-text hover:-translate-y-0.5"> <span>Contact</span> <span aria-hidden="true" class="pointer-events-none absolute inset-x-3 bottom-0.5 h-0.5 origin-center scale-x-0 rounded-full bg-accent transition-transform duration-200 group-hover:scale-x-100"></span> </a> <button type="button" data-theme-toggle class="btn-dynamic ml-2 rounded-lg border border-border-strong bg-surface px-3.5 py-1.5 text-sm font-medium text-text transition-all duration-200 hover:border-accent hover:text-accent hover:bg-surface-elevated hover:-translate-y-0.5 hover:shadow-[0_6px_20px_-6px_var(--color-accent-glow)] active:translate-y-0 active:scale-[0.98]" aria-label="Toggle color theme"> <span data-theme-label>Theme</span> </button> <a href="https://github.com/harshkuvarvanshi?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn-dynamic group inline-flex items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 py-1.5 text-sm font-medium text-text transition-all duration-200 hover:border-accent hover:text-accent hover:bg-surface-elevated hover:-translate-y-0.5 hover:shadow-[0_6px_20px_-6px_var(--color-accent-glow)] active:translate-y-0 active:scale-[0.98]" aria-label="GitHub profile"> <svg class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path> </svg> <span>GitHub</span> </a> <a href="/resume.pdf" class="btn-dynamic inline-flex items-center justify-center gap-2 rounded-lg font-medium hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg whitespace-nowrap cursor-pointer bg-accent text-accent-fg hover:bg-accent-hover shadow-sm hover:shadow-[0_6px_24px_-4px_var(--color-accent-glow)] font-semibold px-3.5 py-1.5 text-xs sm:text-sm " download="true">
+Resume
+</a> </nav> <!-- Mobile Menu Toggle --> <button id="mobile-menu-toggle" type="button" class="inline-flex md:hidden items-center justify-center rounded-lg border border-border-strong bg-surface p-2 text-text transition-all duration-200 hover:border-accent hover:text-accent hover:bg-surface-elevated hover:-translate-y-0.5 hover:shadow-[0_0_16px_-4px_var(--color-accent-glow)] active:scale-95" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation menu"> <svg id="mobile-menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <line x1="4" y1="7" x2="20" y2="7"></line> <line x1="4" y1="12" x2="20" y2="12"></line> <line x1="4" y1="17" x2="20" y2="17"></line> </svg> <svg id="mobile-menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"> <line x1="18" y1="6" x2="6" y2="18"></line> <line x1="6" y1="6" x2="18" y2="18"></line> </svg> </button> </div> <div id="mobile-menu" class="hidden md:hidden border-t border-border bg-bg/95 px-4 py-4 backdrop-blur-md"> <nav class="flex flex-col gap-2" aria-label="Mobile"> <a href="/#about" class="rounded-lg px-3 py-2.5 text-sm font-medium text-text-muted transition-all duration-200 hover:bg-accent-soft hover:text-accent hover:translate-x-1"> About </a><a href="/#skills" class="rounded-lg px-3 py-2.5 text-sm font-medium text-text-muted transition-all duration-200 hover:bg-accent-soft hover:text-accent hover:translate-x-1"> Skills &amp; Tools </a><a href="/#projects" class="rounded-lg px-3 py-2.5 text-sm font-medium text-text-muted transition-all duration-200 hover:bg-accent-soft hover:text-accent hover:translate-x-1"> Projects </a><a href="/#contact" class="rounded-lg px-3 py-2.5 text-sm font-medium text-text-muted transition-all duration-200 hover:bg-accent-soft hover:text-accent hover:translate-x-1"> Contact </a> <div class="mt-2 flex items-center gap-2.5 border-t border-border pt-3"> <button type="button" data-theme-toggle class="btn-dynamic flex-1 rounded-lg border border-border-strong bg-surface px-3.5 py-2 text-sm font-medium text-text transition-all duration-200 hover:border-accent hover:text-accent hover:bg-surface-elevated hover:-translate-y-0.5 active:scale-[0.98]"> <span data-theme-label>Theme</span> </button> <a href="https://github.com/harshkuvarvanshi?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn-dynamic inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 py-2 text-sm font-medium text-text transition-all duration-200 hover:border-accent hover:text-accent hover:bg-surface-elevated hover:-translate-y-0.5 active:scale-[0.98]"> <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"> <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path> </svg> <span>GitHub</span> </a> <a href="/resume.pdf" class="btn-dynamic inline-flex items-center justify-center gap-2 rounded-lg font-medium hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg whitespace-nowrap cursor-pointer bg-accent text-accent-fg hover:bg-accent-hover shadow-sm hover:shadow-[0_6px_24px_-4px_var(--color-accent-glow)] font-semibold px-3.5 py-1.5 text-xs sm:text-sm flex-1" download="true">
+Resume
+</a> </div> </nav> </div> </header> <script>
+  (function () {
+    const toggleBtn = document.getElementById('mobile-menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('mobile-menu-icon-open');
+    const iconClose = document.getElementById('mobile-menu-icon-close');
+
+    if (!toggleBtn || !menu || !iconOpen || !iconClose) return;
+
+    const setOpen = (open) => {
+      toggleBtn.setAttribute('aria-expanded', String(open));
+      menu.classList.toggle('hidden', !open);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+  })();
+</script> <main class="flex-1">  <section class="py-10 sm:py-14"> <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"> <!-- Breadcrumb --> <nav class="flex flex-wrap items-center gap-2 font-mono text-xs text-text-muted" aria-label="Breadcrumb"> <a href="/" class="hover:text-accent transition-colors">Home</a> <span>/</span> <a href="/skills" class="hover:text-accent transition-colors">Skills &amp; Tools</a> <span>/</span> <span class="text-text">Containers &amp; K8s</span> </nav> <!-- Category Hero Header --> <div class="mt-6 rounded-2xl border border-border-strong bg-surface p-6 sm:p-8 shadow-glow"> <div class="flex flex-col gap-5 sm:flex-row sm:items-start"> <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-accent/40 bg-accent-soft text-accent"> <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 4.5v11L12 22l-9-4.5v-11L12 2Z"></path><path d="M12 22V11"></path><path d="m21 6.5-9 4.5-9-4.5"></path></svg> </div> <div> <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-text"> Containers &amp; Orchestration — Docker, Kubernetes &amp; GitOps </h1> <p class="mt-2.5 max-w-3xl text-sm sm:text-base leading-relaxed text-text-muted"> Package portable microservices and run resilient, self-healing Kubernetes platforms with GitOps delivery. </p> </div> </div> <!-- Category Stats --> <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4"> <div class="rounded-xl border border-border bg-bg/70 px-4 py-3 transition-all duration-200 hover:border-accent/60 hover:-translate-y-0.5"> <div class="text-lg sm:text-xl font-extrabold tracking-tight text-accent"> 5+ </div> <div class="mt-0.5 text-xs text-text-muted">Container Tools</div> </div><div class="rounded-xl border border-border bg-bg/70 px-4 py-3 transition-all duration-200 hover:border-accent/60 hover:-translate-y-0.5"> <div class="text-lg sm:text-xl font-extrabold tracking-tight text-accent"> 2 </div> <div class="mt-0.5 text-xs text-text-muted">Focus Areas</div> </div><div class="rounded-xl border border-border bg-bg/70 px-4 py-3 transition-all duration-200 hover:border-accent/60 hover:-translate-y-0.5"> <div class="text-lg sm:text-xl font-extrabold tracking-tight text-accent"> GitOps </div> <div class="mt-0.5 text-xs text-text-muted">Deployment Model</div> </div><div class="rounded-xl border border-border bg-bg/70 px-4 py-3 transition-all duration-200 hover:border-accent/60 hover:-translate-y-0.5"> <div class="text-lg sm:text-xl font-extrabold tracking-tight text-accent"> &lt; 2 min </div> <div class="mt-0.5 text-xs text-text-muted">Rollback RTO</div> </div> </div> </div> <!-- Group Filter Tabs --> <div class="mt-8 flex flex-wrap items-center gap-2" role="group" aria-label="Filter services by group"> <button type="button" data-group-filter="all" aria-pressed="true" class="btn-dynamic rounded-full border border-accent bg-accent-soft px-4 py-1.5 text-xs sm:text-sm font-medium text-accent transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
+All Services
+</button> <button type="button" data-group-filter="containerization" aria-pressed="false" class="btn-dynamic rounded-full border border-border-strong bg-surface px-4 py-1.5 text-xs sm:text-sm font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated cursor-pointer"> Containers </button><button type="button" data-group-filter="orchestration" aria-pressed="false" class="btn-dynamic rounded-full border border-border-strong bg-surface px-4 py-1.5 text-xs sm:text-sm font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated cursor-pointer"> Orchestration </button> </div> <!-- Service / Tool Groups --> <div id="service-groups-list" class="mt-8 space-y-6"> <section data-service-group="containerization" class="rounded-2xl border border-border-strong bg-surface p-5 sm:p-6 transition-all duration-200 "> <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-4"> <div> <h2 class="text-base sm:text-lg font-bold text-text"> Container Runtimes &amp; Images </h2> <p class="mt-1 text-xs sm:text-sm text-text-muted"> Build minimal, secure, reproducible OCI container images. </p> </div> <span class="font-mono text-xs text-text-subtle">
+Click any card to inspect
+</span> </div> <div data-paginate-container data-pagination-target="group-tools-pagination-containerization" data-paginate-item="[data-tool-trigger]" class="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4"> <button type="button" data-tool-trigger="docker" class="hero-spotlight group flex items-center gap-3.5 rounded-xl border border-border-strong bg-bg/80 p-4 text-left transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:bg-surface-elevated hover:shadow-[0_0_24px_-6px_var(--color-accent-glow)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer "> <span data-tool-card-icon class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong bg-surface text-accent transition-all duration-200 group-hover:scale-110 group-hover:border-accent group-hover:bg-accent-soft"> <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="11" rx="2"></rect><path d="M7 8V5h4v3M13 8V5h4v3M8 12v3M12 12v3M16 12v3"></path></svg> </span> <div class="relative z-10 min-w-0 flex-1"> <div class="truncate text-sm font-semibold text-text transition-colors group-hover:text-accent"> Docker </div> <div class="truncate text-xs text-text-muted"> Containerization </div> </div> <span class="relative z-10 shrink-0 font-mono text-xs text-text-subtle opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-accent">
+&rarr;
+</span> </button><button type="button" data-tool-trigger="docker-compose" class="hero-spotlight group flex items-center gap-3.5 rounded-xl border border-border-strong bg-bg/80 p-4 text-left transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:bg-surface-elevated hover:shadow-[0_0_24px_-6px_var(--color-accent-glow)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer "> <span data-tool-card-icon class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong bg-surface text-accent transition-all duration-200 group-hover:scale-110 group-hover:border-accent group-hover:bg-accent-soft"> <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="11" rx="2"></rect><path d="M7 8V5h4v3M13 8V5h4v3M8 12v3M12 12v3M16 12v3"></path></svg> </span> <div class="relative z-10 min-w-0 flex-1"> <div class="truncate text-sm font-semibold text-text transition-colors group-hover:text-accent"> Compose </div> <div class="truncate text-xs text-text-muted"> Local Stacks </div> </div> <span class="relative z-10 shrink-0 font-mono text-xs text-text-subtle opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-accent">
+&rarr;
+</span> </button> </div> <div id="group-tools-pagination-containerization" data-pagination data-page-size="8" data-item-label="tools" class="mt-6 flex flex-wrap items-center justify-between gap-3 hidden !mt-5 border-t border-border/60 pt-4"> <p data-pagination-summary class="font-mono text-xs text-text-muted"></p> <div class="flex flex-wrap items-center gap-1.5" data-pagination-controls> <button type="button" data-page-prev class="btn-dynamic rounded-lg border border-border-strong bg-surface px-3 py-1.5 font-mono text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated disabled:pointer-events-none disabled:opacity-40 cursor-pointer">
+&larr; Prev
+</button> <div class="flex flex-wrap items-center gap-1" data-page-numbers></div> <button type="button" data-page-next class="btn-dynamic rounded-lg border border-border-strong bg-surface px-3 py-1.5 font-mono text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated disabled:pointer-events-none disabled:opacity-40 cursor-pointer">
+Next &rarr;
+</button> </div> </div> </section><section data-service-group="orchestration" class="rounded-2xl border border-border-strong bg-surface p-5 sm:p-6 transition-all duration-200 "> <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-border pb-4"> <div> <h2 class="text-base sm:text-lg font-bold text-text"> Kubernetes &amp; GitOps </h2> <p class="mt-1 text-xs sm:text-sm text-text-muted"> Schedule, scale, and declaratively sync production clusters. </p> </div> <span class="font-mono text-xs text-text-subtle">
+Click any card to inspect
+</span> </div> <div data-paginate-container data-pagination-target="group-tools-pagination-orchestration" data-paginate-item="[data-tool-trigger]" class="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4"> <button type="button" data-tool-trigger="kubernetes" class="hero-spotlight group flex items-center gap-3.5 rounded-xl border border-border-strong bg-bg/80 p-4 text-left transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:bg-surface-elevated hover:shadow-[0_0_24px_-6px_var(--color-accent-glow)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer "> <span data-tool-card-icon class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong bg-surface text-accent transition-all duration-200 group-hover:scale-110 group-hover:border-accent group-hover:bg-accent-soft"> <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7"></polygon><circle cx="12" cy="12" r="3"></circle></svg> </span> <div class="relative z-10 min-w-0 flex-1"> <div class="truncate text-sm font-semibold text-text transition-colors group-hover:text-accent"> Kubernetes </div> <div class="truncate text-xs text-text-muted"> Orchestration </div> </div> <span class="relative z-10 shrink-0 font-mono text-xs text-text-subtle opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-accent">
+&rarr;
+</span> </button><button type="button" data-tool-trigger="helm" class="hero-spotlight group flex items-center gap-3.5 rounded-xl border border-border-strong bg-bg/80 p-4 text-left transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:bg-surface-elevated hover:shadow-[0_0_24px_-6px_var(--color-accent-glow)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer "> <span data-tool-card-icon class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong bg-surface text-accent transition-all duration-200 group-hover:scale-110 group-hover:border-accent group-hover:bg-accent-soft"> <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 20 7 20 17 12 22 4 17 4 7"></polygon><circle cx="12" cy="12" r="3"></circle></svg> </span> <div class="relative z-10 min-w-0 flex-1"> <div class="truncate text-sm font-semibold text-text transition-colors group-hover:text-accent"> Helm </div> <div class="truncate text-xs text-text-muted"> K8s Packages </div> </div> <span class="relative z-10 shrink-0 font-mono text-xs text-text-subtle opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-accent">
+&rarr;
+</span> </button><button type="button" data-tool-trigger="argocd" class="hero-spotlight group flex items-center gap-3.5 rounded-xl border border-border-strong bg-bg/80 p-4 text-left transition-all duration-200 hover:-translate-y-1 hover:border-accent hover:bg-surface-elevated hover:shadow-[0_0_24px_-6px_var(--color-accent-glow)] active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent cursor-pointer "> <span data-tool-card-icon class="relative z-10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-border-strong bg-surface text-accent transition-all duration-200 group-hover:scale-110 group-hover:border-accent group-hover:bg-accent-soft"> <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"></circle><circle cx="6" cy="18" r="2.5"></circle><circle cx="18" cy="9" r="2.5"></circle><path d="M6 8.5v7M8.5 6H14a4 4 0 0 1 4 4v-.5"></path></svg> </span> <div class="relative z-10 min-w-0 flex-1"> <div class="truncate text-sm font-semibold text-text transition-colors group-hover:text-accent"> Argo CD </div> <div class="truncate text-xs text-text-muted"> GitOps Delivery </div> </div> <span class="relative z-10 shrink-0 font-mono text-xs text-text-subtle opacity-0 -translate-x-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0 group-hover:text-accent">
+&rarr;
+</span> </button> </div> <div id="group-tools-pagination-orchestration" data-pagination data-page-size="8" data-item-label="tools" class="mt-6 flex flex-wrap items-center justify-between gap-3 hidden !mt-5 border-t border-border/60 pt-4"> <p data-pagination-summary class="font-mono text-xs text-text-muted"></p> <div class="flex flex-wrap items-center gap-1.5" data-pagination-controls> <button type="button" data-page-prev class="btn-dynamic rounded-lg border border-border-strong bg-surface px-3 py-1.5 font-mono text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated disabled:pointer-events-none disabled:opacity-40 cursor-pointer">
+&larr; Prev
+</button> <div class="flex flex-wrap items-center gap-1" data-page-numbers></div> <button type="button" data-page-next class="btn-dynamic rounded-lg border border-border-strong bg-surface px-3 py-1.5 font-mono text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated disabled:pointer-events-none disabled:opacity-40 cursor-pointer">
+Next &rarr;
+</button> </div> </div> </section> </div> <div id="service-groups-pagination" data-pagination data-page-size="5" data-item-label="service groups" class="mt-6 flex flex-wrap items-center justify-between gap-3 hidden "> <p data-pagination-summary class="font-mono text-xs text-text-muted"></p> <div class="flex flex-wrap items-center gap-1.5" data-pagination-controls> <button type="button" data-page-prev class="btn-dynamic rounded-lg border border-border-strong bg-surface px-3 py-1.5 font-mono text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated disabled:pointer-events-none disabled:opacity-40 cursor-pointer">
+&larr; Prev
+</button> <div class="flex flex-wrap items-center gap-1" data-page-numbers></div> <button type="button" data-page-next class="btn-dynamic rounded-lg border border-border-strong bg-surface px-3 py-1.5 font-mono text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated disabled:pointer-events-none disabled:opacity-40 cursor-pointer">
+Next &rarr;
+</button> </div> </div> <!-- Explore Other Categories --> <div class="mt-12 border-t border-border pt-10"> <div class="flex items-center justify-between gap-4"> <h2 class="text-sm sm:text-base font-semibold text-text">
+Explore other categories
+</h2> <a href="/skills" class="font-mono text-xs text-accent hover:underline">
+All 8 categories &rarr;
+</a> </div> <div class="mt-4 flex flex-wrap gap-2.5"> <a href="/skills/cloud-platforms/" class="btn-dynamic inline-flex items-center gap-2 rounded-xl border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated"> <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg> <span>Cloud Platforms</span> </a><a href="/skills/iac/" class="btn-dynamic inline-flex items-center gap-2 rounded-xl border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated"> <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 4.5v11L12 22l-9-4.5v-11L12 2Z"></path><path d="M12 22V11"></path><path d="m21 6.5-9 4.5-9-4.5"></path></svg> <span>Infrastructure as Code</span> </a><a href="/skills/cicd-automation/" class="btn-dynamic inline-flex items-center gap-2 rounded-xl border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated"> <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="18" r="3"></circle><path d="M9 6h6a3 3 0 0 1 3 3v6"></path><path d="M6 9v6a3 3 0 0 0 3 3h6"></path></svg> <span>CI/CD &amp; Automation</span> </a><a href="/skills/devsecops-security/" class="btn-dynamic inline-flex items-center gap-2 rounded-xl border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated"> <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m9 12 2 2 4-4"></path></svg> <span>DevSecOps &amp; Security</span> </a><a href="/skills/observability/" class="btn-dynamic inline-flex items-center gap-2 rounded-xl border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated"> <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg> <span>Observability</span> </a><a href="/skills/os-scripting/" class="btn-dynamic inline-flex items-center gap-2 rounded-xl border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated"> <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg> <span>OS &amp; Scripting</span> </a><a href="/skills/networking-dev-tools/" class="btn-dynamic inline-flex items-center gap-2 rounded-xl border border-border-strong bg-surface px-3.5 py-2 text-xs font-medium text-text transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:text-accent hover:bg-surface-elevated"> <svg class="h-4 w-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"></circle><circle cx="5" cy="19" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="M12 7.5V12m0 0-5.5 4.8M12 12l5.5 4.8"></path></svg> <span>Networking &amp; Dev</span> </a> </div> </div> </div> </section> <script id="category-tools-data" type="application/json">[{"id":"docker","name":"Docker","fullName":"Docker","shortDesc":"Containerization","serviceRole":"Container Build & Runtime","icon":"container","overview":"Docker packages applications and their dependencies into lightweight, portable containers that run consistently from laptop to production.","whatIveDone":["Authored multi-stage Dockerfiles using distroless/Alpine bases to cut image size by >70%","Enforced non-root runtime users and `.dockerignore` hygiene","Scanned every built image with Trivy before pushing to Amazon ECR / GHCR"],"keyConcepts":["Multi-Stage Builds","Non-Root Users","Layer Caching","Distroless","OCI Registries"],"matchKeys":["Docker","Trivy","EKS"]},{"id":"docker-compose","name":"Compose","fullName":"Docker Compose","shortDesc":"Local Stacks","serviceRole":"Multi-Container Orchestration","icon":"container","overview":"Docker Compose defines and runs multi-container local development and integration test environments from a single YAML file.","whatIveDone":["Standardized local app + database + Prometheus test stacks for fast developer onboarding","Configured healthchecks and isolated bridge networks for deterministic CI tests"],"keyConcepts":["Service Networks","Volumes","Healthchecks","Env Overrides"],"matchKeys":["Docker"]},{"id":"kubernetes","name":"Kubernetes","fullName":"Kubernetes","shortDesc":"Orchestration","serviceRole":"Container Orchestration Engine","icon":"kubernetes","overview":"Kubernetes automates deployment, scaling, networking, and self-healing of containerized applications across clusters.","whatIveDone":["Configured Deployments, Services, Ingress, ConfigMaps, and PodDisruptionBudgets","Set CPU/memory requests, limits, liveness/readiness probes, and NetworkPolicies","Configured Horizontal Pod Autoscaler (HPA) for traffic-driven scaling"],"keyConcepts":["Pods & Deployments","HPA","NetworkPolicies","Probes","RBAC","Namespaces"],"matchKeys":["Kubernetes","EKS","Prometheus"]},{"id":"helm","name":"Helm","fullName":"Helm","shortDesc":"K8s Packages","serviceRole":"Kubernetes Package Manager","icon":"kubernetes","overview":"Helm templates and versions Kubernetes manifests into reusable charts with per-environment value overrides.","whatIveDone":["Built standardized Helm charts for microservices across dev, staging, and prod","Managed cluster add-ons like kube-prometheus-stack and ingress controllers via Helm","Validated chart rendering with `helm lint` and `helm template` in CI pipelines"],"keyConcepts":["Charts","Values Overrides","Templates","Helm Lint","Release Rollbacks"],"matchKeys":["Helm","EKS","Kubernetes"]},{"id":"argocd","name":"Argo CD","fullName":"Argo CD","shortDesc":"GitOps Delivery","serviceRole":"Declarative GitOps Controller","icon":"git","overview":"Argo CD continuously reconciles Kubernetes cluster state with Git repositories, providing automated drift detection and instant rollbacks.","whatIveDone":["Implemented App-of-Apps GitOps structures separating infrastructure and app repos","Configured automated sync policies with self-heal and pruning enabled","Enabled rapid Git-revert rollbacks achieving < 2 minute recovery RTO"],"keyConcepts":["GitOps","App of Apps","Auto-Sync","Self-Heal","Drift Detection"],"matchKeys":["Argo CD","EKS","Helm"]}]</script> <script id="category-projects-data" type="application/json">[{"slug":"aws-terraform","title":"Production-ready AWS infrastructure","summary":"VPC, ALB and ECS provisioned with reusable Terraform modules, remote state and per-environment config.","tags":["Terraform","AWS","VPC","ALB"],"tools":["Terraform","AWS","VPC","ALB","ECS","S3","DynamoDB"]},{"slug":"devsecops-pipeline","title":"End-to-end DevSecOps pipeline","summary":"GitHub Actions pipeline with secret scanning, SonarQube quality gates and Trivy image scans before deploy.","tags":["GitHub Actions","Trivy","SonarQube"],"tools":["GitHub Actions","Trivy","SonarQube","Docker","Gitleaks","AWS"]},{"slug":"eks-platform","title":"Kubernetes platform on EKS","summary":"Helm-based releases, autoscaling and GitOps with Argo CD across staging and production.","tags":["EKS","Helm","Argo CD"],"tools":["EKS","Helm","Argo CD","Kubernetes","AWS","Docker"]},{"slug":"observability-stack","title":"Observability stack","summary":"Prometheus and Grafana dashboards for CPU, memory and request rate, with alerts to Slack.","tags":["Prometheus","Grafana"],"tools":["Prometheus","Grafana","CloudWatch","Kubernetes","Helm"]},{"slug":"terragrunt-multi-account","title":"Terragrunt multi-account setup","summary":"DRY configuration for dev, stage and prod accounts with shared modules and state locking.","tags":["Terragrunt","S3","DynamoDB"],"tools":["Terragrunt","Terraform","AWS","S3","DynamoDB"]}]</script> <div id="tool-detail-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="drawer-tool-title"> <!-- Backdrop --> <div id="tool-drawer-backdrop" class="fixed inset-0 bg-black/70 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div> <!-- Right Slide-Over Panel --> <aside id="tool-drawer-panel" class="fixed inset-y-0 right-0 flex w-full max-w-lg flex-col border-l border-border-strong bg-surface shadow-2xl translate-x-full transition-transform duration-300 ease-out"> <!-- Header --> <div class="flex items-start justify-between gap-4 border-b border-border px-5 py-4 sm:px-6 sm:py-5"> <div class="flex items-center gap-3.5 min-w-0"> <div id="drawer-tool-icon" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent/40 bg-accent-soft text-accent shadow-[0_0_20px_-4px_var(--color-accent-glow)]"></div> <div class="min-w-0"> <h2 id="drawer-tool-title" class="truncate text-lg sm:text-xl font-bold text-text"></h2> <p id="drawer-tool-role" class="truncate font-mono text-xs text-accent"></p> </div> </div> <button type="button" id="tool-drawer-close" class="rounded-lg border border-border-strong bg-bg px-2.5 py-1.5 font-mono text-xs text-text-muted transition-all duration-200 hover:border-accent hover:text-accent hover:bg-surface-elevated active:scale-95 cursor-pointer" aria-label="Close tool details">
+Esc &times;
+</button> </div> <!-- Drawer Tabs --> <div class="flex items-center gap-1.5 overflow-x-auto border-b border-border px-5 py-2.5 sm:px-6" role="tablist" aria-label="Tool detail sections"> <button type="button" role="tab" data-drawer-tab="overview" aria-selected="true" class="rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 bg-accent-soft text-accent border border-accent cursor-pointer whitespace-nowrap">
+Overview
+</button> <button type="button" role="tab" data-drawer-tab="experience" aria-selected="false" class="rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 text-text-muted border border-transparent hover:text-text hover:bg-bg cursor-pointer whitespace-nowrap">
+My Experience
+</button> <button type="button" role="tab" data-drawer-tab="projects" aria-selected="false" class="rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 text-text-muted border border-transparent hover:text-text hover:bg-bg cursor-pointer whitespace-nowrap">
+Projects
+</button> <button type="button" role="tab" data-drawer-tab="concepts" aria-selected="false" class="rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 text-text-muted border border-transparent hover:text-text hover:bg-bg cursor-pointer whitespace-nowrap">
+Key Concepts
+</button> </div> <!-- Scrollable Body --> <div class="flex-1 overflow-y-auto px-5 py-5 sm:px-6 space-y-6"> <!-- Overview Section --> <section data-drawer-section="overview"> <h3 id="drawer-overview-heading" class="text-sm font-semibold text-text">
+Overview
+</h3> <p id="drawer-tool-overview" class="mt-2 text-sm leading-relaxed text-text-muted"></p> </section> <!-- Practical Experience Section --> <section data-drawer-section="experience"> <h3 id="drawer-experience-heading" class="text-sm font-semibold text-text">
+What I&apos;ve done
+</h3> <ul id="drawer-tool-experience" class="mt-3 space-y-2.5"></ul> </section> <!-- Key Concepts Section --> <section data-drawer-section="concepts"> <h3 class="text-sm font-semibold text-text">
+Key Concepts I Use
+</h3> <div id="drawer-tool-concepts" class="mt-3 flex flex-wrap gap-2"></div> </section> <!-- Related Projects Section --> <section data-drawer-section="projects"> <h3 class="text-sm font-semibold text-text">
+Related Projects
+</h3> <div id="drawer-tool-projects" class="mt-3 space-y-3"></div> </section> </div> <!-- Footer CTA --> <div class="border-t border-border bg-bg/60 px-5 py-4 sm:px-6"> <a href="/projects?category=AWS" class="btn-dynamic group flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition-all duration-200 hover:bg-accent-hover hover:-translate-y-0.5 hover:shadow-[0_6px_24px_-4px_var(--color-accent-glow)]"> <span>View Container &amp; EKS Projects</span> <span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span> </a> </div> </aside> </div> <script>
+  (function () {
+    const drawer = document.getElementById('tool-detail-drawer');
+    const backdrop = document.getElementById('tool-drawer-backdrop');
+    const panel = document.getElementById('tool-drawer-panel');
+    const closeBtn = document.getElementById('tool-drawer-close');
+    const toolsDataEl = document.getElementById('category-tools-data');
+    const projectsDataEl = document.getElementById('category-projects-data');
+
+    if (!drawer || !backdrop || !panel || !toolsDataEl || !projectsDataEl) return;
+
+    const tools = JSON.parse(toolsDataEl.textContent || '[]');
+    const projects = JSON.parse(projectsDataEl.textContent || '[]');
+    const toolMap = new Map(tools.map((t) => [t.id, t]));
+
+    const iconEl = document.getElementById('drawer-tool-icon');
+    const titleEl = document.getElementById('drawer-tool-title');
+    const roleEl = document.getElementById('drawer-tool-role');
+    const overviewHeadingEl = document.getElementById('drawer-overview-heading');
+    const overviewEl = document.getElementById('drawer-tool-overview');
+    const experienceHeadingEl = document.getElementById('drawer-experience-heading');
+    const experienceEl = document.getElementById('drawer-tool-experience');
+    const conceptsEl = document.getElementById('drawer-tool-concepts');
+    const projectsEl = document.getElementById('drawer-tool-projects');
+    const tabButtons = drawer.querySelectorAll('[data-drawer-tab]');
+    const sections = drawer.querySelectorAll('[data-drawer-section]');
+    const triggers = document.querySelectorAll('[data-tool-trigger]');
+
+    let activeTrigger = null;
+
+    const setActiveTab = (tabName) => {
+      tabButtons.forEach((btn) => {
+        const isSelected = btn.getAttribute('data-drawer-tab') === tabName;
+        btn.setAttribute('aria-selected', String(isSelected));
+        btn.className = isSelected
+          ? 'rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 bg-accent-soft text-accent border border-accent cursor-pointer whitespace-nowrap'
+          : 'rounded-lg px-3 py-1.5 text-xs font-medium transition-all duration-150 text-text-muted border border-transparent hover:text-text hover:bg-bg cursor-pointer whitespace-nowrap';
+      });
+
+      sections.forEach((sec) => {
+        const key = sec.getAttribute('data-drawer-section');
+        const visible = tabName === 'overview' || key === tabName;
+        sec.classList.toggle('hidden', !visible);
+      });
+    };
+
+    const escapeHtml = (str) =>
+      String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const openDrawer = (toolId, triggerEl, updateUrl = true) => {
+      const tool = toolMap.get(toolId);
+      if (!tool) return;
+
+      if (activeTrigger) {
+        activeTrigger.classList.remove('!border-accent', 'ring-1', 'ring-accent', 'bg-surface-elevated');
+      }
+      if (triggerEl) {
+        activeTrigger = triggerEl;
+        activeTrigger.classList.add('!border-accent', 'ring-1', 'ring-accent', 'bg-surface-elevated');
+      }
+
+      if (iconEl && triggerEl) {
+        const sourceSvg = triggerEl.querySelector('[data-tool-card-icon]');
+        iconEl.innerHTML = sourceSvg ? sourceSvg.innerHTML : '';
+      }
+      if (titleEl) titleEl.textContent = tool.fullName;
+      if (roleEl) roleEl.textContent = tool.serviceRole;
+      if (overviewHeadingEl) overviewHeadingEl.textContent = `What is ${tool.fullName}?`;
+      if (overviewEl) overviewEl.textContent = tool.overview;
+      if (experienceHeadingEl) experienceHeadingEl.textContent = `What I've done with ${tool.name}`;
+
+      if (experienceEl) {
+        experienceEl.innerHTML = tool.whatIveDone
+          .map(
+            (item) => `
+              <li class="flex items-start gap-2.5 text-sm text-text-muted">
+                <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent text-[11px] font-bold">&#10003;</span>
+                <span class="leading-relaxed">${escapeHtml(item)}</span>
+              </li>
+            `
+          )
+          .join('');
+      }
+
+      if (conceptsEl) {
+        conceptsEl.innerHTML = tool.keyConcepts
+          .map(
+            (concept) => `
+              <span class="rounded-lg border border-border-strong bg-bg px-2.5 py-1 font-mono text-xs text-text transition-colors hover:border-accent hover:text-accent">
+                ${escapeHtml(concept)}
+              </span>
+            `
+          )
+          .join('');
+      }
+
+      if (projectsEl) {
+        const keys = (tool.matchKeys || []).map((k) => k.toLowerCase());
+        const matched = projects.filter((proj) => {
+          const haystack = [...(proj.tags || []), ...(proj.tools || [])].map((v) => v.toLowerCase());
+          return keys.some((k) => haystack.includes(k));
+        });
+
+        if (!matched.length) {
+          projectsEl.innerHTML =
+            '<p class="rounded-xl border border-dashed border-border-strong bg-bg/60 p-4 text-xs text-text-muted">Used across production lab modules. Browse all case studies below.</p>';
+        } else {
+          projectsEl.innerHTML = matched
+            .map(
+              (proj) => `
+                <a
+                  href="/projects/${encodeURIComponent(proj.slug)}"
+                  class="group flex items-center justify-between gap-3 rounded-xl border border-border-strong bg-bg p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:bg-surface-elevated hover:shadow-card"
+                >
+                  <div class="min-w-0">
+                    <div class="truncate text-sm font-semibold text-text transition-colors group-hover:text-accent">
+                      ${escapeHtml(proj.title)}
+                    </div>
+                    <div class="mt-1 truncate font-mono text-xs text-accent">
+                      ${escapeHtml((proj.tags || []).slice(0, 4).join(' · '))}
+                    </div>
+                  </div>
+                  <span class="shrink-0 font-mono text-xs text-text-muted transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-accent">&rarr;</span>
+                </a>
+              `
+            )
+            .join('');
+        }
+      }
+
+      setActiveTab('overview');
+
+      drawer.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      requestAnimationFrame(() => {
+        backdrop.classList.remove('opacity-0');
+        panel.classList.remove('translate-x-full');
+      });
+
+      if (updateUrl) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('tool', toolId);
+        window.history.replaceState({}, '', url.toString());
+      }
+    };
+
+    const closeDrawer = () => {
+      backdrop.classList.add('opacity-0');
+      panel.classList.add('translate-x-full');
+
+      if (activeTrigger) {
+        activeTrigger.classList.remove('!border-accent', 'ring-1', 'ring-accent', 'bg-surface-elevated');
+        activeTrigger = null;
+      }
+
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('tool')) {
+        url.searchParams.delete('tool');
+        window.history.replaceState({}, '', url.toString());
+      }
+
+      setTimeout(() => {
+        drawer.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 280);
+    };
+
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-tool-trigger');
+        if (id) openDrawer(id, btn, true);
+      });
+    });
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tab = btn.getAttribute('data-drawer-tab') || 'overview';
+        setActiveTab(tab);
+      });
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    backdrop.addEventListener('click', closeDrawer);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !drawer.classList.contains('hidden')) {
+        closeDrawer();
+      }
+    });
+
+    // Support direct deep links like /skills/cloud-platforms/?tool=ec2
+    const initialTool = new URLSearchParams(window.location.search).get('tool');
+    if (initialTool && toolMap.has(initialTool)) {
+      const matchingTrigger = document.querySelector(`[data-tool-trigger="${CSS.escape(initialTool)}"]`);
+      openDrawer(initialTool, matchingTrigger, false);
+    }
+  })();
+</script>  </main> <footer class="border-t border-border bg-bg"> <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"> <div class="group flex items-center gap-2 font-mono text-xs text-text-muted transition-colors duration-200 hover:text-text"> <span class="text-accent transition-transform duration-200 group-hover:scale-110">&lt;/&gt;</span> <span>Harsh Kuvarvanshi</span> <span class="text-border-strong">·</span> <span>Built with Astro &amp; deployed via Terraform + GitHub Actions</span> </div> <div class="flex flex-wrap items-center gap-2 text-xs text-text-muted"> <a href="https://github.com/harshkuvarvanshi?tab=repositories" target="_blank" rel="noopener noreferrer" class="rounded-md px-2 py-1 transition-all duration-200 hover:bg-accent-soft hover:text-accent hover:-translate-y-0.5"> GitHub </a><a href="https://www.linkedin.com/in/harsh-k-8b491b24b" target="_blank" rel="noopener noreferrer" class="rounded-md px-2 py-1 transition-all duration-200 hover:bg-accent-soft hover:text-accent hover:-translate-y-0.5"> LinkedIn </a><a href="mailto:hello@yourname.dev" class="rounded-md px-2 py-1 transition-all duration-200 hover:bg-accent-soft hover:text-accent hover:-translate-y-0.5"> Email </a> </div> </div> </footer> <div id="architecture-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="architecture-modal-title"> <div class="relative w-full max-w-4xl overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl"> <div class="flex items-center justify-between border-b border-border px-5 py-3.5"> <h3 id="architecture-modal-title" class="font-mono text-sm font-semibold text-text">
+Architecture Diagram
+</h3> <button type="button" data-modal-close class="rounded-lg border border-border px-2.5 py-1 text-xs font-medium text-text-muted hover:border-accent hover:text-accent transition-colors" aria-label="Close modal">
+Esc / Close
+</button> </div> <div class="max-h-[80vh] overflow-auto bg-bg p-4 sm:p-6"> <img id="architecture-modal-image" src="" alt="" class="mx-auto max-h-[70vh] w-auto rounded-lg object-contain"> <p id="architecture-modal-caption" class="mt-3 text-center text-xs text-text-muted"></p> </div> </div> </div> <script>
+      (function () {
+        const applyTheme = (theme) => {
+          document.documentElement.classList.remove('dark', 'light');
+          document.documentElement.classList.add(theme);
+          localStorage.setItem('portfolio-theme', theme);
+          document.querySelectorAll('[data-theme-label]').forEach((el) => {
+            el.textContent = theme === 'dark' ? 'Theme' : 'Theme';
+          });
+        };
+
+        document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.contains('dark');
+            applyTheme(isDark ? 'light' : 'dark');
+          });
+        });
+
+        document.querySelectorAll('.hero-spotlight').forEach((card) => {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            card.style.setProperty('--spotlight-x', `${x}%`);
+            card.style.setProperty('--spotlight-y', `${y}%`);
+          });
+        });
+      })();
+    </script> </body> </html> 
