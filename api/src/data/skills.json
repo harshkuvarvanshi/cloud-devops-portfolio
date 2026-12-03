@@ -1,0 +1,16 @@
+[
+  {
+    "id": "skill-001",
+    "name": "AWS",
+    "category": "Cloud",
+    "description": "Cloud infrastructure and services",
+    "level": "Intermediate"
+  },
+  {
+    "id": "skill-002",
+    "name": "Terraform",
+    "category": "Infrastructure as Code",
+    "description": "Infrastructure provisioning",
+    "level": "Intermediate"
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "project-001",
+    "title": "Production AWS Infrastructure",
+    "description": "Infrastructure automation using Terraform and AWS.",
+    "technologies": ["AWS", "Terraform", "Docker"],
+    "githubUrl": "",
+    "liveUrl": "",
+    "featured": true
+  }
+]

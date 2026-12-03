@@ -1,0 +1,11 @@
+{
+  "name": "Your Name",
+  "headline": "Cloud & DevOps Engineer",
+  "bio": "I build cloud infrastructure and automated CI/CD pipelines.",
+  "email": "your-email@example.com",
+  "location": "India",
+  "socialLinks": {
+    "github": "",
+    "linkedin": ""
+  }
+}

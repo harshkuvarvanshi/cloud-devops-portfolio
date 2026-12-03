@@ -1,0 +1,12 @@
+[
+  {
+    "id": "experience-001",
+    "company": "Your Company",
+    "role": "DevOps Engineer",
+    "duration": "2025 - Present",
+    "responsibilities": [
+      "Managed cloud infrastructure",
+      "Worked on CI/CD automation"
+    ]
+  }
+]
