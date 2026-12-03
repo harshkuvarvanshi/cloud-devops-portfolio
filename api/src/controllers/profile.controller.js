@@ -1,10 +1,11 @@
 import {
     readData,
-    writeData
+    writeData,
+    logActivity
 } from "../services/json.service.js";
 
 export const getProfile = async (req, res) => {
-    const profile = await readData("profile.json");
+    const profile = await readData("profile.json", {});
 
     res.status(200).json({
         success: true,
@@ -25,7 +26,7 @@ export const updateProfile = async (req, res) => {
         });
     }
 
-    const currentProfile = await readData("profile.json");
+    const currentProfile = await readData("profile.json", {});
 
     const updatedProfile = {
         ...currentProfile,
@@ -33,6 +34,11 @@ export const updateProfile = async (req, res) => {
     };
 
     await writeData("profile.json", updatedProfile);
+    await logActivity(
+        "Updated Profile Information",
+        `${updatedProfile.brandName || "Profile"} details updated`,
+        "profile"
+    );
 
     res.status(200).json({
         success: true,

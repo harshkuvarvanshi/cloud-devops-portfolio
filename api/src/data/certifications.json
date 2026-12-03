@@ -1,9 +1,23 @@
 [
   {
-    "id": "cert-001",
-    "name": "AWS Certification",
+    "title": "AWS Certified Solutions Architect – Associate",
     "issuer": "Amazon Web Services",
-    "date": "",
+    "code": "SAA-C03",
+    "status": "Active",
+    "credentialUrl": ""
+  },
+  {
+    "title": "HashiCorp Certified: Terraform Associate",
+    "issuer": "HashiCorp",
+    "code": "TA-003",
+    "status": "Active",
+    "credentialUrl": ""
+  },
+  {
+    "title": "Certified Kubernetes Administrator",
+    "issuer": "Cloud Native Computing Foundation",
+    "code": "CKA",
+    "status": "Active",
     "credentialUrl": ""
   }
 ]

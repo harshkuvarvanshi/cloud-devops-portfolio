@@ -119,6 +119,8 @@ export interface ProjectEntry {
   tools: string[];
   featured: boolean;
   order: number;
+  status?: 'Published' | 'Draft';
+  updatedAt?: string;
   architectureImage?: string;
   repoUrl?: string;
   liveUrl?: string;
@@ -144,7 +146,50 @@ export interface ExperienceEntry {
   tags: string[];
 }
 
-export const profile: ProfileInfo = profileData;
+const API_BASE_URL = (
+  import.meta.env.PUBLIC_API_URL ||
+  import.meta.env.API_URL ||
+  'http://localhost:5000/api'
+).replace(/\/+$/, '');
+
+async function fetchFromApi<T>(endpoint: string, fallback: T): Promise<T> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 1500);
+  try {
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      signal: controller.signal,
+    });
+    if (!response.ok) return fallback;
+    const payload = await response.json();
+    if (payload && typeof payload === 'object' && 'data' in payload && payload.data !== undefined) {
+      return payload.data as T;
+    }
+    return payload as T;
+  } catch {
+    return fallback;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const [
+  liveProfile,
+  liveSkills,
+  liveProjects,
+  liveCertifications,
+  liveExperience,
+] = await Promise.all([
+  fetchFromApi<ProfileInfo>('/profile', profileData as ProfileInfo),
+  fetchFromApi<{ skillCategories: SkillCategory[]; popularTools: PopularToolLink[] }>(
+    '/skills',
+    skillsData as { skillCategories: SkillCategory[]; popularTools: PopularToolLink[] }
+  ),
+  fetchFromApi<ProjectEntry[]>('/projects', projectsData as ProjectEntry[]),
+  fetchFromApi<CertificationEntry[]>('/certifications', certificationsData as CertificationEntry[]),
+  fetchFromApi<ExperienceEntry[]>('/experience', experienceData as ExperienceEntry[]),
+]);
+
+export const profile: ProfileInfo = liveProfile;
 
 export const socials: SocialLink[] = [
   {
@@ -170,15 +215,15 @@ export const socials: SocialLink[] = [
   },
 ];
 
-export const skillCategories: SkillCategory[] = skillsData.skillCategories;
-export const popularTools: PopularToolLink[] = skillsData.popularTools;
+export const skillCategories: SkillCategory[] = liveSkills.skillCategories || [];
+export const popularTools: PopularToolLink[] = liveSkills.popularTools || [];
 
-export const projects: ProjectEntry[] = [...projectsData].sort(
-  (a, b) => (a.order ?? 99) - (b.order ?? 99)
-);
+export const projects: ProjectEntry[] = [...liveProjects]
+  .filter((p) => p.status !== 'Draft')
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
-export const certifications: CertificationEntry[] = certificationsData;
-export const experiences: ExperienceEntry[] = experienceData;
+export const certifications: CertificationEntry[] = liveCertifications;
+export const experiences: ExperienceEntry[] = liveExperience;
 
 export function getCategoryBySlug(slug: string): SkillCategory | undefined {
   return skillCategories.find((cat) => cat.id === slug);

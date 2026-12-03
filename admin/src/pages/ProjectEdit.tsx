@@ -14,6 +14,7 @@ import {
   FileText
 } from 'lucide-react';
 import { ProjectEntry, ProjectMetric, ProjectSection } from '../types';
+import { uploadFile } from '../services/api';
 
 interface ProjectEditProps {
   project: ProjectEntry | null;
@@ -91,28 +92,19 @@ export const ProjectEdit: React.FC<ProjectEditProps> = ({
   );
   const [liveUrl, setLiveUrl] = useState(project?.liveUrl || '');
 
-  // File upload simulation/handler
+  // File upload handler
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Use FormData to upload to backend /api/upload
-    const formData = new FormData();
-    formData.append('file', file);
-
-    fetch('/api/upload', {
-      method: 'POST',
-      body: formData,
-    })
-      .then(r => r.json())
-      .then(data => {
-        if (data.success && data.url) {
+    uploadFile(file, 'file')
+      .then((data) => {
+        if (data.url) {
           setArchitectureImage(data.url);
         }
       })
-      .catch(err => {
+      .catch((err) => {
         console.error('Upload error:', err);
-        // Fallback local object URL
         setArchitectureImage(URL.createObjectURL(file));
       });
   };

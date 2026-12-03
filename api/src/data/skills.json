@@ -1,16 +1,1715 @@
-[
-  {
-    "id": "skill-001",
-    "name": "AWS",
-    "category": "Cloud",
-    "description": "Cloud infrastructure and services",
-    "level": "Intermediate"
-  },
-  {
-    "id": "skill-002",
-    "name": "Terraform",
-    "category": "Infrastructure as Code",
-    "description": "Infrastructure provisioning",
-    "level": "Intermediate"
-  }
-]
+{
+  "skillCategories": [
+    {
+      "id": "cloud-platforms",
+      "title": "Cloud Platforms (AWS)",
+      "shortTitle": "Cloud Platforms",
+      "headline": "Cloud Platforms — Amazon Web Services (AWS)",
+      "summary": "Compute, Storage, Networking, Security, Monitoring",
+      "description": "Design, build, and operate scalable, secure, and cost-effective cloud infrastructure using core AWS services.",
+      "icon": "cloud",
+      "projectCategoryFilter": "AWS",
+      "projectFilterLabel": "View All AWS Projects",
+      "stats": [
+        {
+          "value": "15+",
+          "label": "Core Services"
+        },
+        {
+          "value": "5",
+          "label": "Service Categories"
+        },
+        {
+          "value": "4+",
+          "label": "AWS Projects"
+        },
+        {
+          "value": "Production",
+          "label": "Hands-on Experience"
+        }
+      ],
+      "groups": [
+        {
+          "id": "compute",
+          "title": "Compute & Containers",
+          "filterLabel": "Compute",
+          "subtitle": "Run and scale applications using AWS compute and container services.",
+          "tools": [
+            {
+              "id": "ec2",
+              "name": "EC2",
+              "fullName": "Amazon EC2",
+              "shortDesc": "Virtual Servers",
+              "serviceRole": "AWS Compute Service",
+              "icon": "compute",
+              "overview": "Amazon EC2 (Elastic Compute Cloud) provides resizable virtual servers in the cloud to run applications, host services, and manage workloads with full control over compute, networking, and storage.",
+              "whatIveDone": [
+                "Launched and configured Linux EC2 instances across multi-AZ architectures",
+                "Managed custom AMIs, instance profiles, and encrypted EBS volumes",
+                "Configured security groups, NACLs, and SSM Session Manager access without public SSH",
+                "Integrated EC2 Auto Scaling groups behind Application Load Balancers",
+                "Monitored CPU, memory, and status checks with Amazon CloudWatch alarms"
+              ],
+              "keyConcepts": [
+                "Instance Types",
+                "AMI",
+                "EBS",
+                "Security Groups",
+                "Auto Scaling",
+                "ALB Integration",
+                "SSM Session Manager",
+                "IAM Roles"
+              ],
+              "matchKeys": [
+                "AWS",
+                "VPC",
+                "ALB",
+                "ECS"
+              ]
+            },
+            {
+              "id": "lambda",
+              "name": "Lambda",
+              "fullName": "AWS Lambda",
+              "shortDesc": "Serverless",
+              "serviceRole": "AWS Serverless Compute",
+              "icon": "lambda",
+              "overview": "AWS Lambda executes event-driven code without provisioning or managing servers, scaling automatically in response to API requests, queue messages, or infrastructure events.",
+              "whatIveDone": [
+                "Built serverless automation functions in Python for AWS resource cleanup and tagging",
+                "Connected Lambda triggers to EventBridge schedules, SNS alerts, and S3 events",
+                "Applied least-privilege IAM execution roles and encrypted environment variables",
+                "Configured CloudWatch Logs retention and dead-letter queues for failed invocations"
+              ],
+              "keyConcepts": [
+                "Event-Driven",
+                "Execution Roles",
+                "Layers",
+                "Cold Starts",
+                "EventBridge Triggers",
+                "DLQ"
+              ],
+              "matchKeys": [
+                "AWS",
+                "S3",
+                "CloudWatch"
+              ]
+            },
+            {
+              "id": "ecs",
+              "name": "ECS",
+              "fullName": "Amazon ECS",
+              "shortDesc": "Containers",
+              "serviceRole": "AWS Container Orchestration",
+              "icon": "container",
+              "overview": "Amazon ECS (Elastic Container Service) is a fully managed container orchestration service for running Docker workloads on AWS Fargate or EC2.",
+              "whatIveDone": [
+                "Deployed containerized microservices on ECS Fargate behind Application Load Balancers",
+                "Defined task definitions with secret injection from AWS Secrets Manager and SSM",
+                "Configured service autoscaling policies based on CPU and ALB request count",
+                "Automated rolling blue/green deployments through GitHub Actions and Terraform"
+              ],
+              "keyConcepts": [
+                "Fargate",
+                "Task Definitions",
+                "ECS Services",
+                "Target Groups",
+                "Service Autoscaling",
+                "ECR Integration"
+              ],
+              "matchKeys": [
+                "ECS",
+                "ALB",
+                "Docker",
+                "AWS"
+              ]
+            },
+            {
+              "id": "eks",
+              "name": "EKS",
+              "fullName": "Amazon EKS",
+              "shortDesc": "Managed K8s",
+              "serviceRole": "AWS Managed Kubernetes",
+              "icon": "kubernetes",
+              "overview": "Amazon EKS provides a managed Kubernetes control plane integrated with AWS networking, IAM, and autoscaling.",
+              "whatIveDone": [
+                "Provisioned multi-AZ EKS clusters with Terraform and managed node groups",
+                "Configured IRSA (IAM Roles for Service Accounts) for secure pod-level AWS permissions",
+                "Implemented Karpenter and Horizontal Pod Autoscaler for dynamic capacity scaling",
+                "Standardized application delivery using Helm charts and Argo CD GitOps sync"
+              ],
+              "keyConcepts": [
+                "Control Plane",
+                "Managed Node Groups",
+                "Karpenter",
+                "IRSA",
+                "AWS Load Balancer Controller",
+                "OIDC"
+              ],
+              "matchKeys": [
+                "EKS",
+                "Kubernetes",
+                "Helm",
+                "Argo CD"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "storage",
+          "title": "Storage & Database",
+          "filterLabel": "Storage",
+          "subtitle": "Durable, scalable, and secure object, block, relational, and NoSQL storage.",
+          "tools": [
+            {
+              "id": "s3",
+              "name": "S3",
+              "fullName": "Amazon S3",
+              "shortDesc": "Object Storage",
+              "serviceRole": "AWS Object Storage Service",
+              "icon": "storage",
+              "overview": "Amazon S3 offers industry-leading durability, versioning, lifecycle policies, and static hosting for objects and infrastructure artifacts.",
+              "whatIveDone": [
+                "Configured remote Terraform state backends with versioning and KMS encryption",
+                "Hosted static sites fronted by CloudFront using Origin Access Control (OAC)",
+                "Enforced bucket policies blocking public access and requiring TLS in transit",
+                "Implemented lifecycle rules transitioning logs and backups to Glacier tiers"
+              ],
+              "keyConcepts": [
+                "Versioning",
+                "Bucket Policies",
+                "SSE-KMS",
+                "Lifecycle Rules",
+                "OAC",
+                "Block Public Access"
+              ],
+              "matchKeys": [
+                "S3",
+                "Terraform",
+                "Terragrunt"
+              ]
+            },
+            {
+              "id": "ebs",
+              "name": "EBS",
+              "fullName": "Amazon EBS",
+              "shortDesc": "Block Storage",
+              "serviceRole": "AWS Block Storage Service",
+              "icon": "storage",
+              "overview": "Amazon EBS provides persistent, low-latency block-level storage volumes for EC2 instances and Kubernetes persistent volumes.",
+              "whatIveDone": [
+                "Standardized gp3 encrypted volumes with tuned IOPS and throughput",
+                "Configured AWS EBS CSI driver on EKS clusters for stateful workloads",
+                "Automated snapshot lifecycles for backup and disaster recovery testing"
+              ],
+              "keyConcepts": [
+                "gp3 Volumes",
+                "EBS CSI Driver",
+                "Snapshots",
+                "KMS Encryption",
+                "IOPS"
+              ],
+              "matchKeys": [
+                "AWS",
+                "EKS"
+              ]
+            },
+            {
+              "id": "rds",
+              "name": "RDS",
+              "fullName": "Amazon RDS",
+              "shortDesc": "Relational DB",
+              "serviceRole": "AWS Managed Relational Database",
+              "icon": "database",
+              "overview": "Amazon RDS simplifies provisioning, patching, backups, and high availability for PostgreSQL and MySQL databases.",
+              "whatIveDone": [
+                "Deployed Multi-AZ PostgreSQL instances inside isolated private DB subnets",
+                "Restricted access strictly via application security group references",
+                "Enabled automated backups, Performance Insights, and encryption at rest"
+              ],
+              "keyConcepts": [
+                "Multi-AZ",
+                "Subnet Groups",
+                "Parameter Groups",
+                "Automated Backups",
+                "Read Replicas"
+              ],
+              "matchKeys": [
+                "AWS",
+                "VPC",
+                "Terraform"
+              ]
+            },
+            {
+              "id": "dynamodb",
+              "name": "DynamoDB",
+              "fullName": "Amazon DynamoDB",
+              "shortDesc": "NoSQL DB",
+              "serviceRole": "AWS Serverless NoSQL Database",
+              "icon": "database",
+              "overview": "Amazon DynamoDB is a fast, serverless key-value and document database delivering single-digit millisecond performance at any scale.",
+              "whatIveDone": [
+                "Provisioned DynamoDB lock tables for concurrent Terraform and Terragrunt state locking",
+                "Enabled point-in-time recovery (PITR) and server-side encryption",
+                "Configured on-demand capacity and TTL attributes for ephemeral metadata"
+              ],
+              "keyConcepts": [
+                "State Locking",
+                "Partition Keys",
+                "On-Demand Capacity",
+                "PITR",
+                "TTL"
+              ],
+              "matchKeys": [
+                "DynamoDB",
+                "Terraform",
+                "Terragrunt"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "networking",
+          "title": "Networking & Content Delivery",
+          "filterLabel": "Networking",
+          "subtitle": "Build isolated, resilient, and low-latency network architectures.",
+          "tools": [
+            {
+              "id": "vpc",
+              "name": "VPC",
+              "fullName": "Amazon VPC",
+              "shortDesc": "Isolated Network",
+              "serviceRole": "AWS Virtual Private Cloud",
+              "icon": "network",
+              "overview": "Amazon VPC lets you provision a logically isolated section of the AWS Cloud with full control over IP ranges, subnets, route tables, and gateways.",
+              "whatIveDone": [
+                "Architected 3-AZ VPCs with public, private application, and isolated database subnets",
+                "Configured NAT Gateways, Internet Gateways, and VPC Flow Logs to CloudWatch",
+                "Added Gateway and Interface VPC Endpoints (S3, ECR, STS) to reduce NAT data costs"
+              ],
+              "keyConcepts": [
+                "CIDR Planning",
+                "Public/Private Subnets",
+                "NAT Gateway",
+                "Route Tables",
+                "VPC Endpoints",
+                "Flow Logs"
+              ],
+              "matchKeys": [
+                "VPC",
+                "Terraform",
+                "AWS"
+              ]
+            },
+            {
+              "id": "alb",
+              "name": "ALB",
+              "fullName": "Application Load Balancer",
+              "shortDesc": "Load Balancer",
+              "serviceRole": "AWS Layer 7 Load Balancing",
+              "icon": "network",
+              "overview": "Application Load Balancer routes HTTP/HTTPS traffic across targets with TLS termination, health checks, and path/host-based rules.",
+              "whatIveDone": [
+                "Terminated HTTPS traffic using ACM certificates with automatic HTTP-to-HTTPS redirect",
+                "Configured target groups and health checks for ECS Fargate and EKS Ingress",
+                "Attached AWS WAF rules and enabled ALB access logging to S3"
+              ],
+              "keyConcepts": [
+                "Target Groups",
+                "Listeners & Rules",
+                "TLS Termination",
+                "Health Checks",
+                "Ingress"
+              ],
+              "matchKeys": [
+                "ALB",
+                "ECS",
+                "AWS"
+              ]
+            },
+            {
+              "id": "route53",
+              "name": "Route 53",
+              "fullName": "Amazon Route 53",
+              "shortDesc": "DNS & Routing",
+              "serviceRole": "AWS Authoritative DNS Service",
+              "icon": "network",
+              "overview": "Amazon Route 53 is a highly available and scalable DNS web service supporting health checks, alias records, and traffic routing policies.",
+              "whatIveDone": [
+                "Managed public and private hosted zones via Terraform modules",
+                "Automated ACM DNS validation records for zero-touch SSL issuance",
+                "Configured Alias records pointing custom domains to CloudFront and ALBs"
+              ],
+              "keyConcepts": [
+                "Hosted Zones",
+                "Alias Records",
+                "DNS Validation",
+                "Weighted Routing",
+                "Failover"
+              ],
+              "matchKeys": [
+                "AWS",
+                "Terraform"
+              ]
+            },
+            {
+              "id": "cloudfront",
+              "name": "CloudFront",
+              "fullName": "Amazon CloudFront",
+              "shortDesc": "Global CDN",
+              "serviceRole": "AWS Content Delivery Network",
+              "icon": "network",
+              "overview": "Amazon CloudFront securely delivers static and dynamic web content globally with low latency, edge caching, and TLS security.",
+              "whatIveDone": [
+                "Configured CloudFront distributions with S3 Origin Access Control (OAC)",
+                "Enforced HTTPS, security response headers, and custom 404/SPA error routing",
+                "Integrated automated cache invalidations in GitHub Actions deploy workflows"
+              ],
+              "keyConcepts": [
+                "Edge Caching",
+                "OAC",
+                "Cache Invalidation",
+                "TLS 1.3",
+                "Origin Failover"
+              ],
+              "matchKeys": [
+                "AWS",
+                "S3",
+                "GitHub Actions"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "security",
+          "title": "Security & Identity",
+          "filterLabel": "Security",
+          "subtitle": "Enforce least-privilege access, encryption, and keyless authentication.",
+          "tools": [
+            {
+              "id": "iam",
+              "name": "IAM",
+              "fullName": "AWS IAM",
+              "shortDesc": "Access Management",
+              "serviceRole": "AWS Identity & Access Management",
+              "icon": "shield",
+              "overview": "AWS IAM governs authentication and fine-grained authorization across AWS APIs, roles, users, and federated identities.",
+              "whatIveDone": [
+                "Configured GitHub Actions OIDC identity providers to eliminate long-lived IAM keys",
+                "Authored least-privilege IAM policies scoped to specific ARNs and resource tags",
+                "Implemented cross-account assume-role patterns for multi-account Terragrunt workflows"
+              ],
+              "keyConcepts": [
+                "Least Privilege",
+                "OIDC Federation",
+                "AssumeRole",
+                "Permission Boundaries",
+                "IRSA"
+              ],
+              "matchKeys": [
+                "AWS",
+                "GitHub Actions",
+                "Terragrunt"
+              ]
+            },
+            {
+              "id": "kms",
+              "name": "KMS",
+              "fullName": "AWS KMS",
+              "shortDesc": "Key Management",
+              "serviceRole": "AWS Encryption Key Service",
+              "icon": "lock",
+              "overview": "AWS Key Management Service creates and manages cryptographic keys used to encrypt data across S3, EBS, RDS, and Secrets Manager.",
+              "whatIveDone": [
+                "Provisioned customer-managed keys (CMKs) with automatic annual key rotation",
+                "Enforced KMS encryption policies on Terraform state buckets and EBS volumes"
+              ],
+              "keyConcepts": [
+                "CMK",
+                "Key Policies",
+                "Automatic Rotation",
+                "Envelope Encryption"
+              ],
+              "matchKeys": [
+                "AWS",
+                "S3",
+                "Terraform"
+              ]
+            },
+            {
+              "id": "secrets-manager",
+              "name": "Secrets Manager",
+              "fullName": "AWS Secrets Manager",
+              "shortDesc": "Secret Rotation",
+              "serviceRole": "AWS Secrets Management",
+              "icon": "lock",
+              "overview": "AWS Secrets Manager securely stores, audits, and rotates database credentials, API tokens, and sensitive configuration values.",
+              "whatIveDone": [
+                "Injected runtime secrets into ECS task definitions without baking credentials into images",
+                "Integrated External Secrets Operator patterns for Kubernetes secret syncing"
+              ],
+              "keyConcepts": [
+                "Secret Injection",
+                "Rotation Policies",
+                "Resource Policies",
+                "Audit Trail"
+              ],
+              "matchKeys": [
+                "AWS",
+                "ECS",
+                "EKS"
+              ]
+            },
+            {
+              "id": "acm",
+              "name": "ACM",
+              "fullName": "AWS Certificate Manager",
+              "shortDesc": "SSL Certificates",
+              "serviceRole": "AWS TLS Certificate Service",
+              "icon": "shield",
+              "overview": "AWS Certificate Manager provisions, manages, and automatically renews public and private SSL/TLS certificates for AWS services.",
+              "whatIveDone": [
+                "Provisioned wildcard TLS certificates with Terraform and Route 53 DNS validation",
+                "Attached ACM certificates to CloudFront distributions and Application Load Balancers"
+              ],
+              "keyConcepts": [
+                "TLS/SSL",
+                "DNS Validation",
+                "Auto Renewal",
+                "SAN Certificates"
+              ],
+              "matchKeys": [
+                "AWS",
+                "ALB",
+                "Terraform"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "monitoring",
+          "title": "Monitoring & Integration",
+          "filterLabel": "Monitoring",
+          "subtitle": "Observe metrics, centralize logs, and decouple event-driven workflows.",
+          "tools": [
+            {
+              "id": "cloudwatch",
+              "name": "CloudWatch",
+              "fullName": "Amazon CloudWatch",
+              "shortDesc": "Metrics & Logs",
+              "serviceRole": "AWS Observability Service",
+              "icon": "activity",
+              "overview": "Amazon CloudWatch collects metrics, logs, and events across AWS resources and triggers automated alarms and scaling actions.",
+              "whatIveDone": [
+                "Centralized ECS, Lambda, and VPC Flow Logs with structured retention policies",
+                "Created composite alarms for ALB 5xx spikes, target health, and CPU saturation",
+                "Wired CloudWatch alarm notifications through SNS to Slack alert channels"
+              ],
+              "keyConcepts": [
+                "Log Groups",
+                "Metric Alarms",
+                "Composite Alarms",
+                "Container Insights",
+                "Dashboards"
+              ],
+              "matchKeys": [
+                "CloudWatch",
+                "Prometheus",
+                "Grafana"
+              ]
+            },
+            {
+              "id": "sns",
+              "name": "SNS",
+              "fullName": "Amazon SNS",
+              "shortDesc": "Notifications",
+              "serviceRole": "AWS Pub/Sub Messaging",
+              "icon": "bell",
+              "overview": "Amazon SNS provides managed pub/sub messaging for fanning out system alerts, deployment events, and notifications.",
+              "whatIveDone": [
+                "Routed CloudWatch alarm state changes to Lambda Slack webhooks and email endpoints",
+                "Decoupled event fan-out between S3/EventBridge triggers and SQS queues"
+              ],
+              "keyConcepts": [
+                "Topics",
+                "Subscriptions",
+                "Fan-Out",
+                "Filter Policies"
+              ],
+              "matchKeys": [
+                "CloudWatch",
+                "AWS"
+              ]
+            },
+            {
+              "id": "sqs",
+              "name": "SQS",
+              "fullName": "Amazon SQS",
+              "shortDesc": "Message Queue",
+              "serviceRole": "AWS Managed Message Queue",
+              "icon": "pipeline",
+              "overview": "Amazon SQS decouples distributed services with durable standard and FIFO queues plus dead-letter queue error handling.",
+              "whatIveDone": [
+                "Configured standard queues with redrive policies and DLQs for resilient async processing",
+                "Connected Lambda event source mappings with controlled batch sizes"
+              ],
+              "keyConcepts": [
+                "Visibility Timeout",
+                "Dead-Letter Queue",
+                "FIFO",
+                "Long Polling"
+              ],
+              "matchKeys": [
+                "AWS"
+              ]
+            },
+            {
+              "id": "eventbridge",
+              "name": "EventBridge",
+              "fullName": "Amazon EventBridge",
+              "shortDesc": "Event Bus",
+              "serviceRole": "AWS Serverless Event Bus",
+              "icon": "activity",
+              "overview": "Amazon EventBridge routes real-time infrastructure and application events using pattern rules and scheduled triggers.",
+              "whatIveDone": [
+                "Built scheduled rules for automated non-prod EC2/ECS off-hours cost optimization",
+                "Matched AWS Config and GuardDuty events to alert workflows"
+              ],
+              "keyConcepts": [
+                "Event Rules",
+                "Cron Schedules",
+                "Event Patterns",
+                "Targets"
+              ],
+              "matchKeys": [
+                "AWS"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iac",
+      "title": "Infrastructure as Code",
+      "shortTitle": "Infrastructure as Code",
+      "headline": "Infrastructure as Code — Declarative Cloud Automation",
+      "summary": "Terraform, Terragrunt, CloudFormation, Ansible",
+      "description": "Version-controlled, peer-reviewed, and repeatable infrastructure provisioning across multi-account environments.",
+      "icon": "iac",
+      "projectCategoryFilter": "IaC",
+      "projectFilterLabel": "View All IaC Projects",
+      "stats": [
+        {
+          "value": "5+",
+          "label": "IaC Tools"
+        },
+        {
+          "value": "2",
+          "label": "Tool Categories"
+        },
+        {
+          "value": "2+",
+          "label": "IaC Case Studies"
+        },
+        {
+          "value": "DRY Modules",
+          "label": "Multi-Env Design"
+        }
+      ],
+      "groups": [
+        {
+          "id": "provisioning",
+          "title": "Declarative Provisioning",
+          "filterLabel": "Provisioning",
+          "subtitle": "Define cloud networks, clusters, and policies cleanly as code.",
+          "tools": [
+            {
+              "id": "terraform",
+              "name": "Terraform",
+              "fullName": "HashiCorp Terraform",
+              "shortDesc": "Declarative IaC",
+              "serviceRole": "Multi-Cloud IaC Engine",
+              "icon": "iac",
+              "overview": "Terraform enables safe, predictable provisioning and lifecycle management of cloud infrastructure using declarative HCL modules and remote state.",
+              "whatIveDone": [
+                "Authored reusable Terraform modules for VPC, ALB, ECS, EKS, and S3 static hosting",
+                "Configured encrypted S3 remote state backends with DynamoDB state locking",
+                "Integrated automated `terraform fmt`, `validate`, `plan`, and drift checks in GitHub Actions",
+                "Pinned provider and module versions to guarantee reproducible environments"
+              ],
+              "keyConcepts": [
+                "Modules",
+                "Remote State",
+                "State Locking",
+                "Workspaces",
+                "Plan/Apply CI",
+                "Drift Detection"
+              ],
+              "matchKeys": [
+                "Terraform",
+                "AWS",
+                "VPC"
+              ]
+            },
+            {
+              "id": "terragrunt",
+              "name": "Terragrunt",
+              "fullName": "Terragrunt",
+              "shortDesc": "DRY Multi-Account",
+              "serviceRole": "Terraform Wrapper & Orchestrator",
+              "icon": "iac",
+              "overview": "Terragrunt is a thin wrapper around Terraform that keeps multi-environment and multi-account configurations DRY and consistent.",
+              "whatIveDone": [
+                "Structured dev, staging, prod, and security AWS accounts with zero duplicated backend blocks",
+                "Passed cross-module dependencies cleanly (VPC outputs to ECS/EKS stacks)",
+                "Reduced IaC boilerplate by ~75% using root `terragrunt.hcl` inheritance"
+              ],
+              "keyConcepts": [
+                "DRY Config",
+                "Dependencies",
+                "run-all",
+                "Multi-Account",
+                "Dynamic Backends"
+              ],
+              "matchKeys": [
+                "Terragrunt",
+                "Terraform",
+                "S3",
+                "DynamoDB"
+              ]
+            },
+            {
+              "id": "cloudformation",
+              "name": "CloudFormation",
+              "fullName": "AWS CloudFormation",
+              "shortDesc": "AWS Native IaC",
+              "serviceRole": "AWS Template Provisioning",
+              "icon": "iac",
+              "overview": "AWS CloudFormation models and provisions AWS resources natively using YAML/JSON templates and StackSets.",
+              "whatIveDone": [
+                "Maintained bootstrap templates for initial IAM OIDC roles and state buckets",
+                "Used Change Sets and Drift Detection to validate stack modifications safely"
+              ],
+              "keyConcepts": [
+                "Change Sets",
+                "StackSets",
+                "Intrinsic Functions",
+                "Cross-Stack Outputs"
+              ],
+              "matchKeys": [
+                "AWS",
+                "Terraform"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "configuration",
+          "title": "Configuration & Image Building",
+          "filterLabel": "Configuration",
+          "subtitle": "Automate host configuration and immutable golden images.",
+          "tools": [
+            {
+              "id": "ansible",
+              "name": "Ansible",
+              "fullName": "Red Hat Ansible",
+              "shortDesc": "Config Management",
+              "serviceRole": "Agentless Automation",
+              "icon": "terminal",
+              "overview": "Ansible automates OS hardening, package management, and service configuration over SSH/SSM without installing agents.",
+              "whatIveDone": [
+                "Wrote idempotent playbooks and roles for Nginx, Docker, and Linux CIS hardening",
+                "Managed encrypted secrets with Ansible Vault across staging and prod inventories"
+              ],
+              "keyConcepts": [
+                "Playbooks",
+                "Roles",
+                "Idempotency",
+                "Dynamic Inventory",
+                "Ansible Vault"
+              ],
+              "matchKeys": [
+                "AWS"
+              ]
+            },
+            {
+              "id": "packer",
+              "name": "Packer",
+              "fullName": "HashiCorp Packer",
+              "shortDesc": "Golden AMIs",
+              "serviceRole": "Immutable Image Builder",
+              "icon": "compute",
+              "overview": "Packer builds identical, pre-hardened machine images (AMIs and containers) from a single source configuration.",
+              "whatIveDone": [
+                "Built hardened Amazon Linux AMIs pre-baked with security patches and monitoring agents",
+                "Reduced EC2 Auto Scaling boot time by shifting setup from user-data to build time"
+              ],
+              "keyConcepts": [
+                "Golden Images",
+                "HCL2 Templates",
+                "Immutable Infra",
+                "AMI Pipeline"
+              ],
+              "matchKeys": [
+                "AWS",
+                "Terraform"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "containers",
+      "title": "Containers & Orchestration",
+      "shortTitle": "Containers & K8s",
+      "headline": "Containers & Orchestration — Docker, Kubernetes & GitOps",
+      "summary": "Docker, Kubernetes, EKS, Helm, Argo CD",
+      "description": "Package portable microservices and run resilient, self-healing Kubernetes platforms with GitOps delivery.",
+      "icon": "containers",
+      "projectCategoryFilter": "AWS",
+      "projectFilterLabel": "View Container & EKS Projects",
+      "stats": [
+        {
+          "value": "5+",
+          "label": "Container Tools"
+        },
+        {
+          "value": "2",
+          "label": "Focus Areas"
+        },
+        {
+          "value": "GitOps",
+          "label": "Deployment Model"
+        },
+        {
+          "value": "< 2 min",
+          "label": "Rollback RTO"
+        }
+      ],
+      "groups": [
+        {
+          "id": "containerization",
+          "title": "Container Runtimes & Images",
+          "filterLabel": "Containers",
+          "subtitle": "Build minimal, secure, reproducible OCI container images.",
+          "tools": [
+            {
+              "id": "docker",
+              "name": "Docker",
+              "fullName": "Docker",
+              "shortDesc": "Containerization",
+              "serviceRole": "Container Build & Runtime",
+              "icon": "container",
+              "overview": "Docker packages applications and their dependencies into lightweight, portable containers that run consistently from laptop to production.",
+              "whatIveDone": [
+                "Authored multi-stage Dockerfiles using distroless/Alpine bases to cut image size by >70%",
+                "Enforced non-root runtime users and `.dockerignore` hygiene",
+                "Scanned every built image with Trivy before pushing to Amazon ECR / GHCR"
+              ],
+              "keyConcepts": [
+                "Multi-Stage Builds",
+                "Non-Root Users",
+                "Layer Caching",
+                "Distroless",
+                "OCI Registries"
+              ],
+              "matchKeys": [
+                "Docker",
+                "Trivy",
+                "EKS"
+              ]
+            },
+            {
+              "id": "docker-compose",
+              "name": "Compose",
+              "fullName": "Docker Compose",
+              "shortDesc": "Local Stacks",
+              "serviceRole": "Multi-Container Orchestration",
+              "icon": "container",
+              "overview": "Docker Compose defines and runs multi-container local development and integration test environments from a single YAML file.",
+              "whatIveDone": [
+                "Standardized local app + database + Prometheus test stacks for fast developer onboarding",
+                "Configured healthchecks and isolated bridge networks for deterministic CI tests"
+              ],
+              "keyConcepts": [
+                "Service Networks",
+                "Volumes",
+                "Healthchecks",
+                "Env Overrides"
+              ],
+              "matchKeys": [
+                "Docker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "orchestration",
+          "title": "Kubernetes & GitOps",
+          "filterLabel": "Orchestration",
+          "subtitle": "Schedule, scale, and declaratively sync production clusters.",
+          "tools": [
+            {
+              "id": "kubernetes",
+              "name": "Kubernetes",
+              "fullName": "Kubernetes",
+              "shortDesc": "Orchestration",
+              "serviceRole": "Container Orchestration Engine",
+              "icon": "kubernetes",
+              "overview": "Kubernetes automates deployment, scaling, networking, and self-healing of containerized applications across clusters.",
+              "whatIveDone": [
+                "Configured Deployments, Services, Ingress, ConfigMaps, and PodDisruptionBudgets",
+                "Set CPU/memory requests, limits, liveness/readiness probes, and NetworkPolicies",
+                "Configured Horizontal Pod Autoscaler (HPA) for traffic-driven scaling"
+              ],
+              "keyConcepts": [
+                "Pods & Deployments",
+                "HPA",
+                "NetworkPolicies",
+                "Probes",
+                "RBAC",
+                "Namespaces"
+              ],
+              "matchKeys": [
+                "Kubernetes",
+                "EKS",
+                "Prometheus"
+              ]
+            },
+            {
+              "id": "helm",
+              "name": "Helm",
+              "fullName": "Helm",
+              "shortDesc": "K8s Packages",
+              "serviceRole": "Kubernetes Package Manager",
+              "icon": "kubernetes",
+              "overview": "Helm templates and versions Kubernetes manifests into reusable charts with per-environment value overrides.",
+              "whatIveDone": [
+                "Built standardized Helm charts for microservices across dev, staging, and prod",
+                "Managed cluster add-ons like kube-prometheus-stack and ingress controllers via Helm",
+                "Validated chart rendering with `helm lint` and `helm template` in CI pipelines"
+              ],
+              "keyConcepts": [
+                "Charts",
+                "Values Overrides",
+                "Templates",
+                "Helm Lint",
+                "Release Rollbacks"
+              ],
+              "matchKeys": [
+                "Helm",
+                "EKS",
+                "Kubernetes"
+              ]
+            },
+            {
+              "id": "argocd",
+              "name": "Argo CD",
+              "fullName": "Argo CD",
+              "shortDesc": "GitOps Delivery",
+              "serviceRole": "Declarative GitOps Controller",
+              "icon": "git",
+              "overview": "Argo CD continuously reconciles Kubernetes cluster state with Git repositories, providing automated drift detection and instant rollbacks.",
+              "whatIveDone": [
+                "Implemented App-of-Apps GitOps structures separating infrastructure and app repos",
+                "Configured automated sync policies with self-heal and pruning enabled",
+                "Enabled rapid Git-revert rollbacks achieving < 2 minute recovery RTO"
+              ],
+              "keyConcepts": [
+                "GitOps",
+                "App of Apps",
+                "Auto-Sync",
+                "Self-Heal",
+                "Drift Detection"
+              ],
+              "matchKeys": [
+                "Argo CD",
+                "EKS",
+                "Helm"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cicd-automation",
+      "title": "CI/CD & Automation",
+      "shortTitle": "CI/CD & Automation",
+      "headline": "CI/CD & Automation — Continuous Integration & Delivery",
+      "summary": "GitHub Actions, CodePipeline, CodeBuild, Jenkins",
+      "description": "Automate build, test, security scanning, and zero-downtime deployments on every pull request and release.",
+      "icon": "cicd",
+      "projectCategoryFilter": "CI/CD",
+      "projectFilterLabel": "View All CI/CD Projects",
+      "stats": [
+        {
+          "value": "15+ / day",
+          "label": "Deploy Cadence"
+        },
+        {
+          "value": "4+",
+          "label": "CI/CD Platforms"
+        },
+        {
+          "value": "OIDC",
+          "label": "Keyless AWS Auth"
+        },
+        {
+          "value": "Zero-Touch",
+          "label": "Release Flow"
+        }
+      ],
+      "groups": [
+        {
+          "id": "pipelines",
+          "title": "CI/CD Pipelines & Runners",
+          "filterLabel": "Pipelines",
+          "subtitle": "Build, validate, and deploy code and infrastructure reliably.",
+          "tools": [
+            {
+              "id": "github-actions",
+              "name": "GitHub Actions",
+              "fullName": "GitHub Actions",
+              "shortDesc": "Workflow CI/CD",
+              "serviceRole": "Cloud-Native CI/CD Platform",
+              "icon": "pipeline",
+              "overview": "GitHub Actions automates software and infrastructure workflows directly from repository events like pushes, pull requests, and tags.",
+              "whatIveDone": [
+                "Built end-to-end pipelines running lint, unit tests, SAST, Trivy scans, and AWS deploys",
+                "Configured OIDC role assumption so workflows deploy to S3/CloudFront/EKS with zero static keys",
+                "Created reusable workflows and matrix builds to speed up multi-service CI"
+              ],
+              "keyConcepts": [
+                "OIDC Auth",
+                "Reusable Workflows",
+                "Matrix Builds",
+                "Environment Approvals",
+                "Caching"
+              ],
+              "matchKeys": [
+                "GitHub Actions",
+                "Trivy",
+                "SonarQube"
+              ]
+            },
+            {
+              "id": "jenkins",
+              "name": "Jenkins",
+              "fullName": "Jenkins",
+              "shortDesc": "CI Automation",
+              "serviceRole": "Extensible Automation Server",
+              "icon": "pipeline",
+              "overview": "Jenkins orchestrates declarative CI/CD pipelines across containerized agents, legacy build systems, and hybrid environments.",
+              "whatIveDone": [
+                "Authored declarative `Jenkinsfile` pipelines with parallel test and scan stages",
+                "Configured ephemeral Docker build agents and credential bindings"
+              ],
+              "keyConcepts": [
+                "Jenkinsfile",
+                "Declarative Pipelines",
+                "Ephemeral Agents",
+                "Webhooks"
+              ],
+              "matchKeys": [
+                "GitHub Actions"
+              ]
+            },
+            {
+              "id": "codepipeline",
+              "name": "CodePipeline",
+              "fullName": "AWS CodePipeline",
+              "shortDesc": "AWS Delivery",
+              "serviceRole": "AWS Managed CD Orchestrator",
+              "icon": "pipeline",
+              "overview": "AWS CodePipeline orchestrates source, build, test, and deployment stages natively inside AWS.",
+              "whatIveDone": [
+                "Integrated GitHub source triggers with CodeBuild and ECS rolling deployments",
+                "Added manual approval gates before production environment promotion"
+              ],
+              "keyConcepts": [
+                "Source/Build/Deploy",
+                "Manual Approvals",
+                "Artifact Stores",
+                "ECS Deploy"
+              ],
+              "matchKeys": [
+                "AWS",
+                "ECS"
+              ]
+            },
+            {
+              "id": "codebuild",
+              "name": "CodeBuild",
+              "fullName": "AWS CodeBuild",
+              "shortDesc": "Build Runner",
+              "serviceRole": "AWS Managed Build Service",
+              "icon": "compute",
+              "overview": "AWS CodeBuild compiles source code, runs tests, and builds Docker images inside isolated, VPC-capable containers.",
+              "whatIveDone": [
+                "Authored `buildspec.yml` pipelines for private-VPC Terraform plans and ECR image pushes",
+                "Enabled Docker layer caching in S3 to cut build durations"
+              ],
+              "keyConcepts": [
+                "buildspec.yml",
+                "VPC Builds",
+                "IAM Service Roles",
+                "ECR Push"
+              ],
+              "matchKeys": [
+                "AWS",
+                "Docker"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devsecops-security",
+      "title": "DevSecOps & Security",
+      "shortTitle": "DevSecOps & Security",
+      "headline": "DevSecOps & Security — Shift-Left Pipeline Gates",
+      "summary": "SonarQube, Trivy, Checkov, Gitleaks, IAM",
+      "description": "Embed automated secret detection, SAST, dependency auditing, and IaC policy compliance directly into CI/CD.",
+      "icon": "security",
+      "projectCategoryFilter": "CI/CD",
+      "projectFilterLabel": "View DevSecOps Projects",
+      "stats": [
+        {
+          "value": "4 Gates",
+          "label": "Shift-Left Checks"
+        },
+        {
+          "value": "0 Critical",
+          "label": "Prod CVE Policy"
+        },
+        {
+          "value": "SAST + IaC",
+          "label": "Automated Scans"
+        },
+        {
+          "value": "Keyless",
+          "label": "OIDC + Least Priv"
+        }
+      ],
+      "groups": [
+        {
+          "id": "scanners",
+          "title": "Security Scanning & Quality Gates",
+          "filterLabel": "Scanning",
+          "subtitle": "Catch secrets, CVEs, and misconfigurations before merge or deploy.",
+          "tools": [
+            {
+              "id": "trivy",
+              "name": "Trivy",
+              "fullName": "Aqua Trivy",
+              "shortDesc": "CVE & IaC Scanner",
+              "serviceRole": "Vulnerability & Misconfig Scanner",
+              "icon": "scan",
+              "overview": "Trivy scans container images, filesystems, dependencies, and Terraform configurations for known CVEs and security misconfigurations.",
+              "whatIveDone": [
+                "Blocked CI builds on CRITICAL and HIGH unpatched container CVEs before ECR push",
+                "Ran Trivy config scans against Terraform modules and Kubernetes manifests",
+                "Uploaded SARIF reports to GitHub Security tab for clear PR annotations"
+              ],
+              "keyConcepts": [
+                "Container CVEs",
+                "SARIF Reports",
+                "IaC Misconfig",
+                "Severity Gates",
+                "SBOM"
+              ],
+              "matchKeys": [
+                "Trivy",
+                "GitHub Actions",
+                "Docker"
+              ]
+            },
+            {
+              "id": "sonarqube",
+              "name": "SonarQube",
+              "fullName": "SonarQube",
+              "shortDesc": "SAST & Quality",
+              "serviceRole": "Code Quality & Static Security",
+              "icon": "scan",
+              "overview": "SonarQube performs static application security testing (SAST), bug detection, and code coverage checks via enforceable Quality Gates.",
+              "whatIveDone": [
+                "Enforced Quality Gates on pull requests blocking critical security hotspots",
+                "Tracked test coverage and code smells across CI runs"
+              ],
+              "keyConcepts": [
+                "Quality Gates",
+                "SAST",
+                "Security Hotspots",
+                "Coverage Thresholds"
+              ],
+              "matchKeys": [
+                "SonarQube",
+                "GitHub Actions"
+              ]
+            },
+            {
+              "id": "gitleaks",
+              "name": "Gitleaks",
+              "fullName": "Gitleaks",
+              "shortDesc": "Secret Scanning",
+              "serviceRole": "Git Secret Detection",
+              "icon": "lock",
+              "overview": "Gitleaks detects hardcoded API keys, tokens, passwords, and private keys across Git commits and pull requests.",
+              "whatIveDone": [
+                "Added Gitleaks as the first fast-fail job in every GitHub Actions workflow",
+                "Configured pre-commit hooks locally to prevent accidental secret commits"
+              ],
+              "keyConcepts": [
+                "Pre-Commit Hooks",
+                "Entropy Rules",
+                "Commit History Scan",
+                "Fast-Fail Gate"
+              ],
+              "matchKeys": [
+                "Gitleaks",
+                "GitHub Actions"
+              ]
+            },
+            {
+              "id": "checkov",
+              "name": "Checkov",
+              "fullName": "Bridgecrew Checkov",
+              "shortDesc": "IaC Policy",
+              "serviceRole": "Infrastructure Policy Scanner",
+              "icon": "shield",
+              "overview": "Checkov statically analyzes Terraform, CloudFormation, Dockerfiles, and Kubernetes YAML against security and compliance benchmarks.",
+              "whatIveDone": [
+                "Validated S3 encryption, IAM wildcards, and security group ingress rules on PRs",
+                "Aligned Terraform modules with CIS AWS Foundations benchmarks"
+              ],
+              "keyConcepts": [
+                "Policy as Code",
+                "CIS Benchmarks",
+                "Terraform Plan Scan",
+                "Skip Justifications"
+              ],
+              "matchKeys": [
+                "Terraform",
+                "GitHub Actions"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "observability",
+      "title": "Observability",
+      "shortTitle": "Observability",
+      "headline": "Observability — Metrics, Logs & Actionable Alerting",
+      "summary": "CloudWatch, Prometheus, Grafana, OpenSearch",
+      "description": "Gain full-stack visibility using RED/USE dashboards, structured logs, and noise-free incident alerts.",
+      "icon": "observability",
+      "projectCategoryFilter": "Monitoring",
+      "projectFilterLabel": "View Monitoring Projects",
+      "stats": [
+        {
+          "value": "< 60s",
+          "label": "Mean Time to Detect"
+        },
+        {
+          "value": "RED + USE",
+          "label": "Dashboard Method"
+        },
+        {
+          "value": "4+",
+          "label": "Telemetry Tools"
+        },
+        {
+          "value": "Slack + Pager",
+          "label": "Alert Routing"
+        }
+      ],
+      "groups": [
+        {
+          "id": "metrics-dashboards",
+          "title": "Metrics & Visualization",
+          "filterLabel": "Metrics",
+          "subtitle": "Scrape cluster/app telemetry and visualize SLIs in real time.",
+          "tools": [
+            {
+              "id": "prometheus",
+              "name": "Prometheus",
+              "fullName": "Prometheus",
+              "shortDesc": "Metrics Engine",
+              "serviceRole": "Time-Series Monitoring",
+              "icon": "activity",
+              "overview": "Prometheus collects and queries high-dimensional time-series metrics via pull-based scraping and PromQL.",
+              "whatIveDone": [
+                "Deployed kube-prometheus-stack via Helm to monitor EKS nodes, pods, and API latency",
+                "Authored PromQL recording and alerting rules for 5xx error budgets and saturation",
+                "Configured ServiceMonitors for custom microservice `/metrics` endpoints"
+              ],
+              "keyConcepts": [
+                "PromQL",
+                "ServiceMonitors",
+                "Alerting Rules",
+                "Node Exporter",
+                "Scrape Intervals"
+              ],
+              "matchKeys": [
+                "Prometheus",
+                "Grafana",
+                "Kubernetes"
+              ]
+            },
+            {
+              "id": "grafana",
+              "name": "Grafana",
+              "fullName": "Grafana",
+              "shortDesc": "Dashboards",
+              "serviceRole": "Observability Visualization",
+              "icon": "activity",
+              "overview": "Grafana unifies metrics, logs, and alerts from Prometheus and CloudWatch into interactive operational dashboards.",
+              "whatIveDone": [
+                "Built RED (Rate, Errors, Duration) and USE (Utilization, Saturation, Errors) dashboards",
+                "Provisioned dashboards declaratively as ConfigMaps in GitOps repositories",
+                "Configured unified alert rules routed to Slack channels"
+              ],
+              "keyConcepts": [
+                "RED / USE Metrics",
+                "Dashboard as Code",
+                "Variables",
+                "Unified Alerting"
+              ],
+              "matchKeys": [
+                "Grafana",
+                "Prometheus",
+                "CloudWatch"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "logs-alerting",
+          "title": "Logs & Alert Routing",
+          "filterLabel": "Logging",
+          "subtitle": "Aggregate logs and route actionable incidents with minimal noise.",
+          "tools": [
+            {
+              "id": "aws-cloudwatch",
+              "name": "CloudWatch",
+              "fullName": "Amazon CloudWatch",
+              "shortDesc": "Logs & Alarms",
+              "serviceRole": "AWS Telemetry & Alarms",
+              "icon": "activity",
+              "overview": "CloudWatch Logs and Alarms provide native visibility into AWS compute, network flow logs, and managed services.",
+              "whatIveDone": [
+                "Queried structured JSON container logs using CloudWatch Logs Insights",
+                "Set up alarm thresholds for ALB latency, 5xx errors, and RDS storage"
+              ],
+              "keyConcepts": [
+                "Logs Insights",
+                "Metric Filters",
+                "Retention Policies",
+                "Alarms"
+              ],
+              "matchKeys": [
+                "CloudWatch",
+                "Prometheus"
+              ]
+            },
+            {
+              "id": "opensearch",
+              "name": "OpenSearch",
+              "fullName": "OpenSearch",
+              "shortDesc": "Log Analytics",
+              "serviceRole": "Distributed Log Search",
+              "icon": "scan",
+              "overview": "OpenSearch powers full-text log aggregation, index lifecycle management, and real-time operational search.",
+              "whatIveDone": [
+                "Shipped Kubernetes and Nginx access logs via Fluent Bit into time-indexed clusters",
+                "Built operational search views for tracing request correlation IDs"
+              ],
+              "keyConcepts": [
+                "Fluent Bit",
+                "Index Templates",
+                "ISM Retention",
+                "Correlation IDs"
+              ],
+              "matchKeys": [
+                "Kubernetes",
+                "Grafana"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os-scripting",
+      "title": "Operating System & Scripting",
+      "shortTitle": "OS & Scripting",
+      "headline": "Operating System & Scripting — Linux, Bash & Python",
+      "summary": "Linux, Bash, Python, AWS CLI",
+      "description": "Automate day-to-day operations, troubleshoot production hosts, and build custom DevOps tooling.",
+      "icon": "terminal",
+      "projectCategoryFilter": "All",
+      "projectFilterLabel": "View All Projects",
+      "stats": [
+        {
+          "value": "4",
+          "label": "Core Tools"
+        },
+        {
+          "value": "Linux",
+          "label": "Ubuntu & AL2023"
+        },
+        {
+          "value": "Python",
+          "label": "Boto3 Automation"
+        },
+        {
+          "value": "CLI-First",
+          "label": "Rapid Debugging"
+        }
+      ],
+      "groups": [
+        {
+          "id": "os-shell",
+          "title": "Linux & Shell Automation",
+          "filterLabel": "Linux & Shell",
+          "subtitle": "System administration, process diagnostics, and repeatable shell scripts.",
+          "tools": [
+            {
+              "id": "linux",
+              "name": "Linux",
+              "fullName": "Linux Administration",
+              "shortDesc": "Ubuntu / Amazon Linux",
+              "serviceRole": "Production Server OS",
+              "icon": "terminal",
+              "overview": "Linux underpins modern cloud VMs, container hosts, and Kubernetes worker nodes.",
+              "whatIveDone": [
+                "Managed systemd services, file permissions, firewall rules, and kernel tuning",
+                "Diagnosed CPU, memory, disk I/O, and socket bottlenecks (`top`, `ss`, `journalctl`, `df`)",
+                "Hardened SSH/SSM access and automated unattended security updates"
+              ],
+              "keyConcepts": [
+                "systemd",
+                "Process & Memory",
+                "Permissions",
+                "Networking Tools",
+                "journalctl"
+              ],
+              "matchKeys": [
+                "Docker",
+                "Kubernetes",
+                "AWS"
+              ]
+            },
+            {
+              "id": "bash",
+              "name": "Bash",
+              "fullName": "Bash Scripting",
+              "shortDesc": "Shell Automation",
+              "serviceRole": "CLI & Pipeline Scripting",
+              "icon": "terminal",
+              "overview": "Bash scripts tie together CLI tools, CI build steps, health checks, and deployment helpers.",
+              "whatIveDone": [
+                "Wrote defensive CI helper scripts using `set -euo pipefail` and input validation",
+                "Automated backup checks, log parsing, and container smoke tests"
+              ],
+              "keyConcepts": [
+                "set -euo pipefail",
+                "Exit Codes",
+                "Pipes & jq",
+                "Cron Automation"
+              ],
+              "matchKeys": [
+                "GitHub Actions",
+                "Docker"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "scripting-cli",
+          "title": "Python & Cloud CLIs",
+          "filterLabel": "Python & CLI",
+          "subtitle": "Build cloud SDK utilities and automate AWS workflows.",
+          "tools": [
+            {
+              "id": "python",
+              "name": "Python",
+              "fullName": "Python & Boto3",
+              "shortDesc": "Cloud Automation",
+              "serviceRole": "Scripting & AWS SDK",
+              "icon": "code",
+              "overview": "Python and Boto3 power AWS Lambda functions, compliance audits, and custom DevOps CLI utilities.",
+              "whatIveDone": [
+                "Wrote Boto3 scripts to audit untagged AWS resources and stale EBS snapshots",
+                "Built Lambda handlers for Slack notifications and operational runbooks"
+              ],
+              "keyConcepts": [
+                "Boto3",
+                "Lambda Handlers",
+                "REST APIs",
+                "JSON/YAML Parsing"
+              ],
+              "matchKeys": [
+                "AWS"
+              ]
+            },
+            {
+              "id": "aws-cli",
+              "name": "AWS CLI",
+              "fullName": "AWS CLI v2",
+              "shortDesc": "Terminal Control",
+              "serviceRole": "Command-Line AWS Interface",
+              "icon": "terminal",
+              "overview": "AWS CLI v2 enables fast querying, deployment verification, S3 syncs, and session-based troubleshooting.",
+              "whatIveDone": [
+                "Used AWS CLI profiles and STS assume-role in multi-account engineering workflows",
+                "Automated S3 static syncs and CloudFront invalidations in deployment pipelines"
+              ],
+              "keyConcepts": [
+                "Named Profiles",
+                "STS AssumeRole",
+                "JMESPath Queries",
+                "S3 Sync"
+              ],
+              "matchKeys": [
+                "AWS",
+                "S3",
+                "GitHub Actions"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking-dev-tools",
+      "title": "Networking & Dev Tools",
+      "shortTitle": "Networking & Dev",
+      "headline": "Networking & Dev Tools — Core Protocols, Proxies & Git",
+      "summary": "TCP/IP, DNS, VPC, Nginx, Git, GitHub",
+      "description": "Master network fundamentals, reverse proxies, and collaborative Git workflows behind reliable deployments.",
+      "icon": "network",
+      "projectCategoryFilter": "All",
+      "projectFilterLabel": "View All Projects",
+      "stats": [
+        {
+          "value": "5+",
+          "label": "Core Protocols & Tools"
+        },
+        {
+          "value": "2",
+          "label": "Focus Areas"
+        },
+        {
+          "value": "L4 / L7",
+          "label": "Traffic Routing"
+        },
+        {
+          "value": "Git Flow",
+          "label": "PR & Release Hygiene"
+        }
+      ],
+      "groups": [
+        {
+          "id": "core-networking",
+          "title": "Networking & Reverse Proxies",
+          "filterLabel": "Networking",
+          "subtitle": "Understand packet flow, DNS resolution, TLS, and reverse proxying.",
+          "tools": [
+            {
+              "id": "tcp-dns",
+              "name": "TCP/IP & DNS",
+              "fullName": "TCP/IP, HTTP & DNS",
+              "shortDesc": "Core Protocols",
+              "serviceRole": "Network Fundamentals",
+              "icon": "network",
+              "overview": "Solid fundamentals in CIDR subnetting, DNS records, TLS handshakes, and HTTP routing make cloud debugging fast and accurate.",
+              "whatIveDone": [
+                "Designed non-overlapping VPC CIDR plans across multi-account AWS environments",
+                "Debugged DNS propagation, TLS chains, and routing issues using `dig`, `curl`, and `traceroute`"
+              ],
+              "keyConcepts": [
+                "CIDR Subnetting",
+                "DNS Records",
+                "TLS Handshake",
+                "HTTP Status Codes",
+                "NAT"
+              ],
+              "matchKeys": [
+                "VPC",
+                "ALB"
+              ]
+            },
+            {
+              "id": "nginx",
+              "name": "Nginx",
+              "fullName": "Nginx",
+              "shortDesc": "Reverse Proxy",
+              "serviceRole": "Web Server & Ingress Proxy",
+              "icon": "network",
+              "overview": "Nginx serves static assets efficiently and acts as a high-performance reverse proxy, load balancer, and Kubernetes ingress controller.",
+              "whatIveDone": [
+                "Configured Nginx reverse proxies with TLS termination, gzip, and security headers",
+                "Used unprivileged Nginx containers to serve static Astro and SPA bundles on port 8080"
+              ],
+              "keyConcepts": [
+                "Reverse Proxy",
+                "Upstream Blocks",
+                "Cache Headers",
+                "Ingress Controller"
+              ],
+              "matchKeys": [
+                "Docker",
+                "Kubernetes"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dev-collaboration",
+          "title": "Version Control & Collaboration",
+          "filterLabel": "Git & GitHub",
+          "subtitle": "Clean branching strategies, code reviews, and protected release flows.",
+          "tools": [
+            {
+              "id": "git",
+              "name": "Git",
+              "fullName": "Git",
+              "shortDesc": "Version Control",
+              "serviceRole": "Distributed Source Control",
+              "icon": "git",
+              "overview": "Git tracks infrastructure and application changes cleanly with atomic commits, tags, and instant history-based rollbacks.",
+              "whatIveDone": [
+                "Standardized conventional commits and semantic release tagging across repos",
+                "Used interactive rebasing, cherry-picking, and signed tags for clean audit trails"
+              ],
+              "keyConcepts": [
+                "Branching Strategy",
+                "Semantic Tags",
+                "Rebase & Merge",
+                "Git Hooks"
+              ],
+              "matchKeys": [
+                "GitHub Actions",
+                "Argo CD"
+              ]
+            },
+            {
+              "id": "github",
+              "name": "GitHub",
+              "fullName": "GitHub",
+              "shortDesc": "PR & Security Flows",
+              "serviceRole": "Code Hosting & DevSecOps Hub",
+              "icon": "git",
+              "overview": "GitHub combines pull request reviews, branch protection rules, environments, and integrated security alerts.",
+              "whatIveDone": [
+                "Enforced branch protection requiring passing CI status checks and PR approvals",
+                "Configured GitHub Environments with OIDC secrets and deployment protection rules"
+              ],
+              "keyConcepts": [
+                "Branch Protection",
+                "CODEOWNERS",
+                "Environments",
+                "Dependabot",
+                "PR Checks"
+              ],
+              "matchKeys": [
+                "GitHub Actions",
+                "Gitleaks",
+                "Trivy"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "popularTools": [
+    {
+      "categoryId": "cloud-platforms",
+      "toolId": "ec2",
+      "label": "EC2"
+    },
+    {
+      "categoryId": "cloud-platforms",
+      "toolId": "s3",
+      "label": "S3"
+    },
+    {
+      "categoryId": "cloud-platforms",
+      "toolId": "vpc",
+      "label": "VPC"
+    },
+    {
+      "categoryId": "cloud-platforms",
+      "toolId": "iam",
+      "label": "IAM"
+    },
+    {
+      "categoryId": "iac",
+      "toolId": "terraform",
+      "label": "Terraform"
+    },
+    {
+      "categoryId": "iac",
+      "toolId": "terragrunt",
+      "label": "Terragrunt"
+    },
+    {
+      "categoryId": "containers",
+      "toolId": "docker",
+      "label": "Docker"
+    },
+    {
+      "categoryId": "containers",
+      "toolId": "kubernetes",
+      "label": "Kubernetes"
+    },
+    {
+      "categoryId": "containers",
+      "toolId": "helm",
+      "label": "Helm"
+    },
+    {
+      "categoryId": "cicd-automation",
+      "toolId": "github-actions",
+      "label": "GitHub Actions"
+    },
+    {
+      "categoryId": "devsecops-security",
+      "toolId": "trivy",
+      "label": "Trivy"
+    },
+    {
+      "categoryId": "devsecops-security",
+      "toolId": "sonarqube",
+      "label": "SonarQube"
+    },
+    {
+      "categoryId": "observability",
+      "toolId": "prometheus",
+      "label": "Prometheus"
+    },
+    {
+      "categoryId": "observability",
+      "toolId": "grafana",
+      "label": "Grafana"
+    },
+    {
+      "categoryId": "os-scripting",
+      "toolId": "linux",
+      "label": "Linux"
+    },
+    {
+      "categoryId": "networking-dev-tools",
+      "toolId": "nginx",
+      "label": "Nginx"
+    }
+  ]
+}

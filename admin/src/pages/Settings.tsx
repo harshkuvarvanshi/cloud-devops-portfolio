@@ -12,6 +12,13 @@ import {
   FileCode
 } from 'lucide-react';
 import { DashboardStats } from '../types';
+import {
+  getProfile,
+  getSkills,
+  getProjects,
+  getCertifications,
+  getExperience,
+} from '../services/api';
 
 interface SettingsProps {
   stats: DashboardStats | null;
@@ -23,13 +30,12 @@ export const Settings: React.FC<SettingsProps> = ({ stats, onRefreshData }) => {
 
   const handleBackupExport = () => {
     setDownloading(true);
-    // Fetch all datasets and download as zip/json backup
     Promise.all([
-      fetch('/api/profile').then(r => r.json()),
-      fetch('/api/skills').then(r => r.json()),
-      fetch('/api/projects').then(r => r.json()),
-      fetch('/api/certifications').then(r => r.json()),
-      fetch('/api/experience').then(r => r.json()),
+      getProfile(),
+      getSkills(),
+      getProjects(),
+      getCertifications(),
+      getExperience(),
     ]).then(([profile, skills, projects, certs, exp]) => {
       const backup = {
         exportedAt: new Date().toISOString(),

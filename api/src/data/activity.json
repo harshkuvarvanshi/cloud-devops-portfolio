@@ -1,0 +1,72 @@
+[
+  {
+    "id": "1796292927356",
+    "action": "Uploaded Image",
+    "detail": "test-arch.png",
+    "timestamp": 1796292927356,
+    "type": "upload"
+  },
+  {
+    "id": "1796292927083",
+    "action": "Updated Experience",
+    "detail": "1 experience entries saved",
+    "timestamp": 1796292927083,
+    "type": "experience"
+  },
+  {
+    "id": "1796292926907",
+    "action": "Updated Certifications",
+    "detail": "3 certifications entries saved",
+    "timestamp": 1796292926907,
+    "type": "certifications"
+  },
+  {
+    "id": "1796292926739",
+    "action": "Deleted Project",
+    "detail": "Temp Project",
+    "timestamp": 1796292926739,
+    "type": "projects"
+  },
+  {
+    "id": "1796292926610",
+    "action": "Added Project",
+    "detail": "Temp Project",
+    "timestamp": 1796292926610,
+    "type": "projects"
+  },
+  {
+    "id": "1796292926560",
+    "action": "Deleted Skill Category",
+    "detail": "Removed Temp Test",
+    "timestamp": 1796292926560,
+    "type": "skills"
+  },
+  {
+    "id": "1796292926435",
+    "action": "Added Skill Category",
+    "detail": "Created Temp Test",
+    "timestamp": 1796292926435,
+    "type": "skills"
+  },
+  {
+    "id": "1796292926410",
+    "action": "Updated Profile Information",
+    "detail": "Harsh Kuvarvanshi details updated",
+    "timestamp": 1796292926410,
+    "type": "profile"
+  },
+  {
+    "id": "1796292926345",
+    "action": "Updated Profile Information",
+    "detail": "Test Brand Sync details updated",
+    "timestamp": 1796292926345,
+    "type": "profile"
+  },
+  {
+    "id": "1",
+    "action": "API Initialized",
+    "detail": "Backend API connected to canonical portfolio data",
+    "timestamp": 1796292926291,
+    "type": "profile"
+  }
+]

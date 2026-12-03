@@ -14,14 +14,29 @@ import { CertificationsList } from './pages/CertificationsList';
 import { ResumeManager } from './pages/ResumeManager';
 import { Settings } from './pages/Settings';
 import { ToastContainer, ToastMessage } from './components/ui/Toast';
-import { 
-  ProfileInfo, 
-  SkillCategory, 
-  ProjectEntry, 
-  CertificationEntry, 
-  ExperienceEntry, 
-  DashboardStats 
+import {
+  ProfileInfo,
+  SkillCategory,
+  ProjectEntry,
+  CertificationEntry,
+  ExperienceEntry,
+  DashboardStats,
 } from './types';
+import {
+  getStats,
+  getProfile,
+  updateProfile,
+  getSkills,
+  saveSkillCategory,
+  deleteSkillCategory,
+  getProjects,
+  saveProject,
+  deleteProject,
+  getCertifications,
+  updateCertifications,
+  getExperience,
+  updateExperience,
+} from './services/api';
 
 export const App: React.FC = () => {
   const { isAuthenticated } = useAuth();
@@ -62,24 +77,25 @@ export const App: React.FC = () => {
     setLoading(true);
     try {
       const [statsRes, profRes, skillsRes, projRes, certsRes, expRes] = await Promise.all([
-        fetch('/api/stats').then((r) => r.json()).catch(() => null),
-        fetch('/api/profile').then((r) => r.json()).catch(() => null),
-        fetch('/api/skills').then((r) => r.json()).catch(() => null),
-        fetch('/api/projects').then((r) => r.json()).catch(() => null),
-        fetch('/api/certifications').then((r) => r.json()).catch(() => null),
-        fetch('/api/experience').then((r) => r.json()).catch(() => null),
+        getStats().catch(() => null),
+        getProfile().catch(() => null),
+        getSkills().catch(() => null),
+        getProjects().catch(() => null),
+        getCertifications().catch(() => null),
+        getExperience().catch(() => null),
       ]);
 
       if (statsRes) setStats(statsRes);
       if (profRes) setProfile(profRes);
-      if (skillsRes && skillsRes.skillCategories) {
+      if (skillsRes?.skillCategories) {
         setSkillCategories(skillsRes.skillCategories);
       }
-      if (projRes) setProjects(projRes);
-      if (certsRes) setCertifications(certsRes);
-      if (expRes) setExperiences(expRes);
+      if (Array.isArray(projRes)) setProjects(projRes);
+      if (Array.isArray(certsRes)) setCertifications(certsRes);
+      if (Array.isArray(expRes)) setExperiences(expRes);
     } catch (err) {
       console.error('Failed to load portfolio data:', err);
+      showToast('Failed to load data from backend API.', 'error');
     } finally {
       setLoading(false);
     }
@@ -114,134 +130,82 @@ export const App: React.FC = () => {
   // Profile Save
   const handleSaveProfile = async (updated: ProfileInfo) => {
     try {
-      const res = await fetch('/api/profile', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(updated),
-      });
-      if (res.ok) {
-        setProfile(updated);
-        showToast('Profile updated & synchronized successfully!');
-        loadAllData();
-      } else {
-        showToast('Failed to save profile changes.', 'error');
-      }
-    } catch {
-      showToast('Network error while saving profile.', 'error');
+      const saved = await updateProfile(updated);
+      setProfile(saved);
+      showToast('Profile updated & synchronized successfully!');
+      loadAllData();
+    } catch (err: any) {
+      showToast(err?.message || 'Failed to save profile changes.', 'error');
     }
   };
 
   // Skill Category Save
   const handleSaveCategory = async (cat: SkillCategory) => {
     try {
-      const res = await fetch('/api/skills/category', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(cat),
-      });
-      if (res.ok) {
-        showToast(`Category "${cat.title || cat.shortTitle}" saved!`);
-        setIsCategoryEditOpen(false);
-        loadAllData();
-      } else {
-        showToast('Failed to save skill category.', 'error');
-      }
-    } catch {
-      showToast('Network error while saving category.', 'error');
+      await saveSkillCategory(cat);
+      showToast(`Category "${cat.title || cat.shortTitle}" saved!`);
+      setIsCategoryEditOpen(false);
+      loadAllData();
+    } catch (err: any) {
+      showToast(err?.message || 'Failed to save skill category.', 'error');
     }
   };
 
   // Skill Category Delete
   const handleDeleteCategory = async (catId: string) => {
     try {
-      const res = await fetch(`/api/skills/category/${catId}`, {
-        method: 'DELETE',
-      });
-      if (res.ok) {
-        showToast('Skill category removed successfully.');
-        loadAllData();
-      } else {
-        showToast('Failed to delete category.', 'error');
-      }
-    } catch {
-      showToast('Network error.', 'error');
+      await deleteSkillCategory(catId);
+      showToast('Skill category removed successfully.');
+      loadAllData();
+    } catch (err: any) {
+      showToast(err?.message || 'Failed to delete category.', 'error');
     }
   };
 
   // Project Save
   const handleSaveProject = async (proj: ProjectEntry) => {
     try {
-      const res = await fetch('/api/projects', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(proj),
-      });
-      if (res.ok) {
-        showToast(`Project "${proj.title}" saved successfully!`);
-        setIsProjectEditOpen(false);
-        loadAllData();
-      } else {
-        showToast('Failed to save project.', 'error');
-      }
-    } catch {
-      showToast('Network error saving project.', 'error');
+      await saveProject(proj);
+      showToast(`Project "${proj.title}" saved successfully!`);
+      setIsProjectEditOpen(false);
+      loadAllData();
+    } catch (err: any) {
+      showToast(err?.message || 'Failed to save project.', 'error');
     }
   };
 
   // Project Delete
   const handleDeleteProject = async (slug: string) => {
     try {
-      const res = await fetch(`/api/projects/${slug}`, {
-        method: 'DELETE',
-      });
-      if (res.ok) {
-        showToast('Project deleted successfully.');
-        loadAllData();
-      } else {
-        showToast('Failed to delete project.', 'error');
-      }
-    } catch {
-      showToast('Network error.', 'error');
+      await deleteProject(slug);
+      showToast('Project deleted successfully.');
+      loadAllData();
+    } catch (err: any) {
+      showToast(err?.message || 'Failed to delete project.', 'error');
     }
   };
 
   // Certifications Save
   const handleSaveCertifications = async (certs: CertificationEntry[]) => {
     try {
-      const res = await fetch('/api/certifications', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(certs),
-      });
-      if (res.ok) {
-        setCertifications(certs);
-        showToast('Certifications updated successfully!');
-        loadAllData();
-      } else {
-        showToast('Failed to update certifications.', 'error');
-      }
-    } catch {
-      showToast('Network error.', 'error');
+      const saved = await updateCertifications(certs);
+      setCertifications(saved);
+      showToast('Certifications updated successfully!');
+      loadAllData();
+    } catch (err: any) {
+      showToast(err?.message || 'Failed to update certifications.', 'error');
     }
   };
 
   // Experience Save
   const handleSaveExperience = async (exp: ExperienceEntry[]) => {
     try {
-      const res = await fetch('/api/experience', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(exp),
-      });
-      if (res.ok) {
-        setExperiences(exp);
-        showToast('Work experience updated successfully!');
-        loadAllData();
-      } else {
-        showToast('Failed to update experience.', 'error');
-      }
-    } catch {
-      showToast('Network error.', 'error');
+      const saved = await updateExperience(exp);
+      setExperiences(saved);
+      showToast('Work experience updated successfully!');
+      loadAllData();
+    } catch (err: any) {
+      showToast(err?.message || 'Failed to update experience.', 'error');
     }
   };
 

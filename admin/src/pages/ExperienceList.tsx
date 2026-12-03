@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Briefcase, 
   Plus, 
@@ -26,6 +26,10 @@ export const ExperienceList: React.FC<ExperienceListProps> = ({
     index: number | null;
   } | null>(null);
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    setList(experiences);
+  }, [experiences]);
 
   const handleOpenAdd = () => {
     setEditingExp({

@@ -10,6 +10,14 @@
       "Building and streamlining CI/CD pipelines with GitHub Actions and Jenkins.",
       "Containerizing workloads with Docker and automating workflows on Linux with Python."
     ],
-    "tags": ["AWS", "Terraform", "Docker", "GitHub Actions", "Jenkins", "Python", "Linux"]
+    "tags": [
+      "AWS",
+      "Terraform",
+      "Docker",
+      "GitHub Actions",
+      "Jenkins",
+      "Python",
+      "Linux"
+    ]
   }
 ]

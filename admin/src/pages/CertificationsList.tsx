@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Award, 
   Plus, 
@@ -27,6 +27,10 @@ export const CertificationsList: React.FC<CertificationsListProps> = ({
     index: number | null;
   } | null>(null);
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    setList(certifications);
+  }, [certifications]);
 
   const handleOpenAdd = () => {
     setEditingCert({

@@ -6,6 +6,10 @@ export function createResourceRoutes(controller) {
 
     router.get("/", asyncHandler(controller.getAll));
 
+    if (controller.replaceAll) {
+        router.put("/", asyncHandler(controller.replaceAll));
+    }
+
     router.get("/:id", asyncHandler(controller.getById));
 
     router.post("/", asyncHandler(controller.create));

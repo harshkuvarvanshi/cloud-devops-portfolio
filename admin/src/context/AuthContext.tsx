@@ -1,4 +1,5 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState } from 'react';
+import { loginAdmin } from '../services/api';
 
 interface User {
   name: string;
@@ -17,52 +18,33 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+function getStoredValue(key: string): string | null {
+  return localStorage.getItem(key) || sessionStorage.getItem(key);
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(() => {
-    const saved = localStorage.getItem('devops_admin_user');
+    const saved = getStoredValue('devops_admin_user');
     return saved ? JSON.parse(saved) : null;
   });
   const [token, setToken] = useState<string | null>(() => {
-    return localStorage.getItem('devops_admin_token') || null;
+    return getStoredValue('devops_admin_token');
   });
 
   const login = async (email: string, pass: string, remember: boolean) => {
     try {
-      const res = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password: pass }),
-      });
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setUser(data.user);
-        setToken(data.token);
-        if (remember) {
-          localStorage.setItem('devops_admin_user', JSON.stringify(data.user));
-          localStorage.setItem('devops_admin_token', data.token);
-        } else {
-          sessionStorage.setItem('devops_admin_user', JSON.stringify(data.user));
-          sessionStorage.setItem('devops_admin_token', data.token);
-        }
-        return { success: true };
-      } else {
-        return { success: false, message: data.message || 'Invalid email or password' };
-      }
+      const data = await loginAdmin(email, pass);
+      setUser(data.user);
+      setToken(data.token);
+      const storage = remember ? localStorage : sessionStorage;
+      storage.setItem('devops_admin_user', JSON.stringify(data.user));
+      storage.setItem('devops_admin_token', data.token);
+      return { success: true };
     } catch (err: any) {
-      // Fallback offline / dev auth
-      if (email === 'admin@example.com' || pass === 'admin123' || pass === 'admin') {
-        const demoUser = {
-          name: 'Admin',
-          email: email || 'admin@example.com',
-          role: 'Administrator',
-          avatar: 'A'
-        };
-        setUser(demoUser);
-        setToken('demo-token');
-        localStorage.setItem('devops_admin_user', JSON.stringify(demoUser));
-        return { success: true };
-      }
-      return { success: false, message: 'Server connection error. Use admin@example.com / admin123' };
+      return {
+        success: false,
+        message: err?.message || 'Server connection error. Please ensure the API server is running.',
+      };
     }
   };
 

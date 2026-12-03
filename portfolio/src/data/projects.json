@@ -3,17 +3,42 @@
     "slug": "aws-terraform",
     "title": "Production-ready AWS infrastructure",
     "summary": "VPC, ALB and ECS provisioned with reusable Terraform modules, remote state and per-environment config.",
-    "category": ["AWS", "IaC"],
-    "tags": ["Terraform", "AWS", "VPC", "ALB"],
-    "tools": ["Terraform", "AWS", "VPC", "ALB", "ECS", "S3", "DynamoDB"],
+    "category": [
+      "AWS",
+      "IaC"
+    ],
+    "tags": [
+      "Terraform",
+      "AWS",
+      "VPC",
+      "ALB"
+    ],
+    "tools": [
+      "Terraform",
+      "AWS",
+      "VPC",
+      "ALB",
+      "ECS",
+      "S3",
+      "DynamoDB"
+    ],
     "featured": true,
     "order": 1,
     "architectureImage": "/images/architecture/aws-terraform.svg",
     "repoUrl": "https://github.com/your-username/aws-terraform-infra",
     "metrics": [
-      { "label": "Provision time", "value": "< 8 min" },
-      { "label": "Availability Zones", "value": "3 AZs" },
-      { "label": "Drift checks", "value": "Automated" }
+      {
+        "label": "Provision time",
+        "value": "< 8 min"
+      },
+      {
+        "label": "Availability Zones",
+        "value": "3 AZs"
+      },
+      {
+        "label": "Drift checks",
+        "value": "Automated"
+      }
     ],
     "sections": [
       {
@@ -58,17 +83,39 @@
     "slug": "devsecops-pipeline",
     "title": "End-to-end DevSecOps pipeline",
     "summary": "GitHub Actions pipeline with secret scanning, SonarQube quality gates and Trivy image scans before deploy.",
-    "category": ["CI/CD"],
-    "tags": ["GitHub Actions", "Trivy", "SonarQube"],
-    "tools": ["GitHub Actions", "Trivy", "SonarQube", "Docker", "Gitleaks", "AWS"],
+    "category": [
+      "CI/CD"
+    ],
+    "tags": [
+      "GitHub Actions",
+      "Trivy",
+      "SonarQube"
+    ],
+    "tools": [
+      "GitHub Actions",
+      "Trivy",
+      "SonarQube",
+      "Docker",
+      "Gitleaks",
+      "AWS"
+    ],
     "featured": true,
     "order": 2,
     "architectureImage": "/images/architecture/devsecops-pipeline.svg",
     "repoUrl": "https://github.com/your-username/devsecops-pipeline",
     "metrics": [
-      { "label": "Security gates", "value": "4 automated" },
-      { "label": "Critical CVEs", "value": "0 in prod" },
-      { "label": "Deploy cadence", "value": "15+ / day" }
+      {
+        "label": "Security gates",
+        "value": "4 automated"
+      },
+      {
+        "label": "Critical CVEs",
+        "value": "0 in prod"
+      },
+      {
+        "label": "Deploy cadence",
+        "value": "15+ / day"
+      }
     ],
     "sections": [
       {
@@ -105,17 +152,40 @@
     "slug": "eks-platform",
     "title": "Kubernetes platform on EKS",
     "summary": "Helm-based releases, autoscaling and GitOps with Argo CD across staging and production.",
-    "category": ["AWS", "CI/CD"],
-    "tags": ["EKS", "Helm", "Argo CD"],
-    "tools": ["EKS", "Helm", "Argo CD", "Kubernetes", "AWS", "Docker"],
+    "category": [
+      "AWS",
+      "CI/CD"
+    ],
+    "tags": [
+      "EKS",
+      "Helm",
+      "Argo CD"
+    ],
+    "tools": [
+      "EKS",
+      "Helm",
+      "Argo CD",
+      "Kubernetes",
+      "AWS",
+      "Docker"
+    ],
     "featured": true,
     "order": 3,
     "architectureImage": "/images/architecture/eks-platform.svg",
     "repoUrl": "https://github.com/your-username/eks-gitops-platform",
     "metrics": [
-      { "label": "Deployment model", "value": "GitOps" },
-      { "label": "Recovery RTO", "value": "< 2 min" },
-      { "label": "Autoscaling", "value": "HPA + Karpenter" }
+      {
+        "label": "Deployment model",
+        "value": "GitOps"
+      },
+      {
+        "label": "Recovery RTO",
+        "value": "< 2 min"
+      },
+      {
+        "label": "Autoscaling",
+        "value": "HPA + Karpenter"
+      }
     ],
     "sections": [
       {
@@ -148,17 +218,37 @@
     "slug": "observability-stack",
     "title": "Observability stack",
     "summary": "Prometheus and Grafana dashboards for CPU, memory and request rate, with alerts to Slack.",
-    "category": ["Monitoring"],
-    "tags": ["Prometheus", "Grafana"],
-    "tools": ["Prometheus", "Grafana", "CloudWatch", "Kubernetes", "Helm"],
+    "category": [
+      "Monitoring"
+    ],
+    "tags": [
+      "Prometheus",
+      "Grafana"
+    ],
+    "tools": [
+      "Prometheus",
+      "Grafana",
+      "CloudWatch",
+      "Kubernetes",
+      "Helm"
+    ],
     "featured": false,
     "order": 4,
     "architectureImage": "/images/architecture/observability-stack.svg",
     "repoUrl": "https://github.com/your-username/observability-stack",
     "metrics": [
-      { "label": "MTTD", "value": "< 60 sec" },
-      { "label": "Dashboards", "value": "RED + USE" },
-      { "label": "Alert routing", "value": "Slack + Pager" }
+      {
+        "label": "MTTD",
+        "value": "< 60 sec"
+      },
+      {
+        "label": "Dashboards",
+        "value": "RED + USE"
+      },
+      {
+        "label": "Alert routing",
+        "value": "Slack + Pager"
+      }
     ],
     "sections": [
       {
@@ -191,17 +281,39 @@
     "slug": "terragrunt-multi-account",
     "title": "Terragrunt multi-account setup",
     "summary": "DRY configuration for dev, stage and prod accounts with shared modules and state locking.",
-    "category": ["AWS", "IaC"],
-    "tags": ["Terragrunt", "S3", "DynamoDB"],
-    "tools": ["Terragrunt", "Terraform", "AWS", "S3", "DynamoDB"],
+    "category": [
+      "AWS",
+      "IaC"
+    ],
+    "tags": [
+      "Terragrunt",
+      "S3",
+      "DynamoDB"
+    ],
+    "tools": [
+      "Terragrunt",
+      "Terraform",
+      "AWS",
+      "S3",
+      "DynamoDB"
+    ],
     "featured": false,
     "order": 5,
     "architectureImage": "/images/architecture/aws-terraform.svg",
     "repoUrl": "https://github.com/your-username/terragrunt-multi-account",
     "metrics": [
-      { "label": "Code duplication", "value": "-75%" },
-      { "label": "Accounts", "value": "4 AWS accounts" },
-      { "label": "State backend", "value": "S3 + DynamoDB" }
+      {
+        "label": "Code duplication",
+        "value": "-75%"
+      },
+      {
+        "label": "Accounts",
+        "value": "4 AWS accounts"
+      },
+      {
+        "label": "State backend",
+        "value": "S3 + DynamoDB"
+      }
     ],
     "sections": [
       {

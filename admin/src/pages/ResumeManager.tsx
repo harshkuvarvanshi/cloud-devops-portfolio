@@ -7,6 +7,7 @@ import {
   AlertCircle, 
   ExternalLink 
 } from 'lucide-react';
+import { uploadFile } from '../services/api';
 
 interface ResumeManagerProps {
   resumePath: string;
@@ -19,36 +20,29 @@ export const ResumeManager: React.FC<ResumeManagerProps> = ({
 }) => {
   const [uploading, setUploading] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+  const [uploadError, setUploadError] = useState(false);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
     if (file.type !== 'application/pdf') {
+      setUploadError(true);
       setStatusMessage('Please select a valid PDF file.');
       return;
     }
 
     setUploading(true);
     setStatusMessage(null);
-
-    const formData = new FormData();
-    formData.append('resume', file);
+    setUploadError(false);
 
     try {
-      const res = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData,
-      });
-      const data = await res.json();
-      if (res.ok && data.success) {
-        setStatusMessage('Resume uploaded and synchronized successfully!');
-        onUploadSuccess('/resume.pdf');
-      } else {
-        setStatusMessage(data.message || 'Failed to upload resume.');
-      }
+      const data = await uploadFile(file, 'resume');
+      setStatusMessage('Resume uploaded and synchronized successfully!');
+      onUploadSuccess(data.url || '/resume.pdf');
     } catch (err: any) {
-      setStatusMessage('Upload error. Please check backend connection.');
+      setUploadError(true);
+      setStatusMessage(err?.message || 'Upload error. Please check backend connection.');
     } finally {
       setUploading(false);
     }
@@ -120,8 +114,14 @@ export const ResumeManager: React.FC<ResumeManagerProps> = ({
 
         {/* Status Message */}
         {statusMessage && (
-          <div className="p-4 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center space-x-3 text-xs text-white">
-            <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+          <div className={`p-4 rounded-xl border flex items-center space-x-3 text-xs text-white ${
+            uploadError ? 'bg-red-950/60 border-red-500/40' : 'bg-slate-800/80 border-slate-700'
+          }`}>
+            {uploadError ? (
+              <AlertCircle size={16} className="text-red-400 shrink-0" />
+            ) : (
+              <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+            )}
             <span>{statusMessage}</span>
           </div>
         )}
